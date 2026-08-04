@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#FF2E3B4E</color>
+    <color name="brand_dark">#FF1B2430</color>
+    <color name="accent">#FFFF6B35</color>
+
+    <color name="joystick_base">#FF2E3B4E</color>
+    <color name="joystick_handle">#FFFF6B35</color>
+    <color name="joystick_border">#FF55657D</color>
+
+    <color name="wall_background">#FF0E0E10</color>
+    <color name="wall_tile">#FF1C1C21</color>
+    <color name="wall_tile_border">#FF33333C</color>
+    <color name="wall_live">#FF4CD964</color>
+
+    <color name="panel_background">#FF223047</color>
+</resources>

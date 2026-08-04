@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="TilesLayout">
+        <!-- Gap between adjacent tiles. Default 4dp. -->
+        <attr name="tiles_spacing" format="dimension" />
+        <!-- Duration of a preset change, in milliseconds. Default 300. -->
+        <attr name="tiles_animationDuration" format="integer" />
+        <!-- Whether preset changes animate. Default true. -->
+        <attr name="tiles_animateChanges" format="boolean" />
+        <!-- Background applied to any tile that does not set its own. -->
+        <attr name="tiles_tileBackground" format="reference|color" />
+
+        <!--
+          Starting preset. Values match TilesLayoutPreset.BUILT_IN; build any other
+          arrangement in code with TilesLayoutPreset.grid() or .spotlight().
+        -->
+        <attr name="tiles_preset">
+            <enum name="single" value="0" />
+            <enum name="sideBySide" value="1" />
+            <enum name="grid2x2" value="2" />
+            <enum name="spotlight" value="3" />
+            <enum name="grid3x3" value="4" />
+            <enum name="grid4x4" value="5" />
+        </attr>
+    </declare-styleable>
+
+</resources>

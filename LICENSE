@@ -1,0 +1,37 @@
+MIT License
+
+Copyright (c) 2010-2011 Mobile Anarchy (original Google Code release)
+Copyright (c) 2026 Mobile Anarchy (2.0 rewrite)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+NOTE ON LICENSING HISTORY
+
+The 1.x release, published at code.google.com/p/mobile-anarchy-widgets, was licensed under
+the BSD licence. Version 2.0 is released by the same copyright holder under the MIT licence.
+
+The 1.x release also included a SortableListView built on `TouchInterceptor.java`, copied
+from the Android Open Source Project's Music application. That file is licensed under the
+Apache License 2.0 and is Copyright (c) The Android Open Source Project; it was distributed
+without its licence header, which was an oversight.
+
+That module was removed in 2.0. No AOSP-derived code remains in this repository. Use
+androidx.recyclerview.widget.ItemTouchHelper instead.

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WidgetsDemo">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".JoystickDemoActivity"
+            android:label="@string/demo_joystick"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".DualJoystickDemoActivity"
+            android:label="@string/demo_dual_joystick"
+            android:screenOrientation="landscape" />
+
+        <activity
+            android:name=".DockPanelDemoActivity"
+            android:label="@string/demo_dock_panel" />
+
+        <activity
+            android:name=".ThresholdEditTextDemoActivity"
+            android:label="@string/demo_threshold"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".VideoWallDemoActivity"
+            android:label="@string/demo_video_wall"
+            android:theme="@style/Theme.WidgetsDemo.VideoWall" />
+
+    </application>
+
+</manifest>

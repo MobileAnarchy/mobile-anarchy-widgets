@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mobile Anarchy Widgets</string>
+
+    <string name="demo_joystick">Joystick</string>
+    <string name="demo_joystick_summary">A single stick with live coordinate readout</string>
+    <string name="demo_dual_joystick">Dual Joystick</string>
+    <string name="demo_dual_joystick_summary">Twin sticks, both thumbs at once</string>
+    <string name="demo_dock_panel">Dock Panel</string>
+    <string name="demo_dock_panel_summary">A retractable panel on any of the four edges</string>
+    <string name="demo_threshold">Threshold EditText</string>
+    <string name="demo_threshold_summary">Debounced text input for search fields</string>
+    <string name="demo_video_wall">Tiles Layout — Video Wall</string>
+    <string name="demo_video_wall_summary">Animated camera grid presets, tap to zoom</string>
+
+    <string name="header_subtitle">Open source widgets for Android, since 2010.</string>
+    <string name="source_hint">Each demo is one self-contained Activity — read it, copy it, ship it.</string>
+
+    <!-- Joystick demo -->
+    <string name="joystick_readout">x %1$d   y %2$d</string>
+    <string name="joystick_detail">angle %1$.0f°   throw %2$.2f</string>
+    <string name="joystick_idle">Push the stick</string>
+    <string name="joystick_constraint_circle">Constraint: circle</string>
+    <string name="joystick_constraint_box">Constraint: box</string>
+    <string name="joystick_coords_cartesian">Output: cartesian</string>
+    <string name="joystick_coords_differential">Output: differential (tank drive)</string>
+    <string name="joystick_recenter_on">Auto-recentre: on</string>
+    <string name="joystick_recenter_off">Auto-recentre: off</string>
+
+    <!-- Dual joystick demo -->
+    <string name="dual_left_readout">LEFT\nx %1$d\ny %2$d</string>
+    <string name="dual_right_readout">RIGHT\nx %1$d\ny %2$d</string>
+
+    <!-- Dock panel demo -->
+    <string name="dock_dock_left">Left</string>
+    <string name="dock_dock_top">Top</string>
+    <string name="dock_dock_right">Right</string>
+    <string name="dock_dock_bottom">Bottom</string>
+    <string name="dock_toggle">Toggle</string>
+    <string name="dock_panel_title">Panel content</string>
+    <string name="dock_panel_body">Anything you put inside the DockPanel tag becomes the panel. Drag the handle, or tap it.</string>
+    <string name="dock_state_open">Panel opened</string>
+    <string name="dock_state_closed">Panel closed</string>
+    <string name="dock_background_hint">The panel does not dim or block this content — that is the whole point of it.</string>
+
+    <!-- Threshold demo -->
+    <string name="threshold_hint">Search…</string>
+    <string name="threshold_explainer">Every keystroke is logged on the left. The callback only fires once you pause.</string>
+    <string name="threshold_delay_label">Threshold: %1$d ms</string>
+    <string name="threshold_keystroke">typed “%1$s”</string>
+    <string name="threshold_fired">FIRED after %1$d ms → “%2$s”</string>
+    <string name="threshold_clear_log">Clear log</string>
+
+    <!-- Video wall demo -->
+    <string name="wall_camera_label">CAM %1$02d</string>
+    <string name="wall_preset">Layout: %1$s</string>
+    <string name="wall_cycle">Next layout</string>
+    <string name="wall_focus_hint">Tap a camera to maximise it</string>
+    <string name="wall_focused">CAM %1$02d — tap again to go back</string>
+</resources>

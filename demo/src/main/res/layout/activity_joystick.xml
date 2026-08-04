@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything the joystick needs is set here in XML. The Activity only reads values
+  back out and flips a few options, so this file is the important half of the demo.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/readout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:text="@string/joystick_idle"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/detail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:alpha="0.7"
+        android:fontFamily="monospace"
+        android:textSize="14sp" />
+
+    <com.mobileanarchy.widgets.joystick.JoystickView
+        android:id="@+id/joystick"
+        android:layout_width="280dp"
+        android:layout_height="280dp"
+        android:layout_marginTop="24dp"
+        app:joystick_autoRecenter="true"
+        app:joystick_baseColor="@color/joystick_base"
+        app:joystick_borderColor="@color/joystick_border"
+        app:joystick_borderWidth="2dp"
+        app:joystick_coordinateSystem="cartesian"
+        app:joystick_handleColor="@color/joystick_handle"
+        app:joystick_handleRadiusRatio="0.28"
+        app:joystick_movementConstraint="circle"
+        app:joystick_movementRange="100" />
+
+    <Button
+        android:id="@+id/toggleConstraint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/joystick_constraint_circle" />
+
+    <Button
+        android:id="@+id/toggleCoordinates"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/joystick_coords_cartesian" />
+
+    <Button
+        android:id="@+id/toggleRecenter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/joystick_recenter_on" />
+
+</LinearLayout>

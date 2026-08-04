@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="maw_dock_expand">Expand panel</string>
+    <string name="maw_dock_collapse">Collapse panel</string>
+</resources>

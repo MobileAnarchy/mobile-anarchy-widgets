@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The DockPanel sits on top of the screen's normal content. Note that the content
+  underneath stays fully interactive while the panel is open — no scrim, no blocking.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:gravity="center"
+            android:text="@string/dock_background_hint" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/dockLeft"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_dock_left" />
+
+            <Button
+                android:id="@+id/dockTop"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_dock_top" />
+
+            <Button
+                android:id="@+id/dockRight"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_dock_right" />
+
+            <Button
+                android:id="@+id/dockBottom"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_dock_bottom" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/toggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dock_toggle" />
+
+    </LinearLayout>
+
+    <com.mobileanarchy.widgets.dockpanel.DockPanel
+        android:id="@+id/dockPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        app:dock_handleBackground="@color/brand_dark"
+        app:dock_handleSize="44dp"
+        app:dock_open="true"
+        app:dock_position="left"
+        app:dock_swipeToToggle="true">
+
+        <!-- Anything in here is the panel's content. -->
+        <LinearLayout
+            android:layout_width="240dp"
+            android:layout_height="match_parent"
+            android:background="@color/panel_background"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_panel_title"
+                android:textColor="#FFFFFFFF"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/dock_panel_body"
+                android:textColor="#CCFFFFFF"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+
+    </com.mobileanarchy.widgets.dockpanel.DockPanel>
+
+</FrameLayout>

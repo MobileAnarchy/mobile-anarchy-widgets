@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="ThresholdEditText">
+        <!-- Milliseconds to wait after the last keystroke before firing. Default 500. -->
+        <attr name="threshold_delay" format="integer" />
+        <!-- Whether clearing the field fires the callback at once. Default true. -->
+        <attr name="threshold_fireImmediatelyWhenEmpty" format="boolean" />
+    </declare-styleable>
+
+</resources>

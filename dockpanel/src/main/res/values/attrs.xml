@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="DockPanel">
+        <!-- Screen edge the panel docks to. -->
+        <attr name="dock_position">
+            <enum name="left" value="0" />
+            <enum name="top" value="1" />
+            <enum name="right" value="2" />
+            <enum name="bottom" value="3" />
+        </attr>
+        <!-- Whether the panel starts open. Default true. -->
+        <attr name="dock_open" format="boolean" />
+        <!-- Open/close animation duration in milliseconds. Default 300. -->
+        <attr name="dock_animationDuration" format="integer" />
+        <!-- Whether dragging the handle opens and closes the panel. Default true. -->
+        <attr name="dock_swipeToToggle" format="boolean" />
+        <!-- Width and height of the square handle button. Default 40dp. -->
+        <attr name="dock_handleSize" format="dimension" />
+        <!-- Icon shown on the handle. Defaults to a chevron that points the way the panel moves. -->
+        <attr name="dock_handleDrawable" format="reference" />
+        <!-- Background colour behind the handle icon. Default transparent. -->
+        <attr name="dock_handleBackground" format="color" />
+    </declare-styleable>
+
+</resources>

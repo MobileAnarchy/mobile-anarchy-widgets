@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="maw_joystick_content_description">Joystick</string>
+    <string name="maw_joystick_left_content_description">Left joystick</string>
+    <string name="maw_joystick_right_content_description">Right joystick</string>
+</resources>

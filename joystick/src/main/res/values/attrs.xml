@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Attribute names are prefixed with `joystick_` so they can never collide with an
+      attribute of the same name in the consuming app or another library. The 1.x
+      release read attributes out of a hand-written namespace string instead of
+      declaring them properly, which is why XML configuration never reliably worked.
+    -->
+    <declare-styleable name="JoystickView">
+        <!-- Fill colour of the joystick base. -->
+        <attr name="joystick_baseColor" format="color" />
+        <!-- Fill colour of the draggable handle. -->
+        <attr name="joystick_handleColor" format="color" />
+        <!-- Colour of the ring drawn around the base. Requires joystick_borderWidth. -->
+        <attr name="joystick_borderColor" format="color" />
+        <!-- Stroke width of the ring around the base. Default 0 (hidden). -->
+        <attr name="joystick_borderWidth" format="dimension" />
+        <!-- Drawable painted as the base, replacing joystick_baseColor. -->
+        <attr name="joystick_baseDrawable" format="reference" />
+        <!-- Drawable painted as the handle, replacing joystick_handleColor. -->
+        <attr name="joystick_handleDrawable" format="reference" />
+        <!-- Handle radius as a fraction of the base radius. Default 0.25. -->
+        <attr name="joystick_handleRadiusRatio" format="float" />
+        <!-- Value reported at full deflection on each axis. Default 10. -->
+        <attr name="joystick_movementRange" format="float" />
+        <!-- Minimum handle travel between two onMoved callbacks. Default 1px. -->
+        <attr name="joystick_moveResolution" format="dimension" />
+        <!-- True (default) reports pushing up as positive Y. -->
+        <attr name="joystick_invertYAxis" format="boolean" />
+        <!-- Whether the handle springs back to centre on release. Default true. -->
+        <attr name="joystick_autoRecenter" format="boolean" />
+        <!-- Whether tapping the stick fires a haptic tick. Default true. -->
+        <attr name="joystick_hapticFeedback" format="boolean" />
+
+        <!-- Shape the handle is confined to. -->
+        <attr name="joystick_movementConstraint">
+            <enum name="box" value="0" />
+            <enum name="circle" value="1" />
+        </attr>
+
+        <!-- How stick position is translated before it reaches onMoved. -->
+        <attr name="joystick_coordinateSystem">
+            <!-- Report X and Y directly. -->
+            <enum name="cartesian" value="0" />
+            <!-- Mix into left-track / right-track speeds for a tank-steered robot. -->
+            <enum name="differential" value="1" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="DualJoystickView">
+        <!-- Space between the two sticks. -->
+        <attr name="dualJoystick_spacing" format="dimension" />
+        <!-- Whether both sticks may be driven at once. Default true. -->
+        <attr name="dualJoystick_independentAxes" format="boolean" />
+    </declare-styleable>
+
+</resources>
