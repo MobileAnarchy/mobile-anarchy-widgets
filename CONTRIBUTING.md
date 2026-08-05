@@ -5,7 +5,7 @@ Contributions are welcome — bug reports, fixes, docs, and new widgets.
 ## Building
 
 ```bash
-git clone https://github.com/odedolive/mobile-anarchy-widgets.git
+git clone https://github.com/MobileAnarchy/mobile-anarchy-widgets.git
 cd mobile-anarchy-widgets
 ./gradlew build
 ```

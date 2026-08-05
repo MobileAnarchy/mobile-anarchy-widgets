@@ -47,7 +47,7 @@ implementation("com.mobileanarchy.widgets:joystick:2.1.1")
 Until these land on Maven Central, either install them into your local Maven repository:
 
 ```bash
-git clone https://github.com/odedolive/mobile-anarchy-widgets.git
+git clone https://github.com/MobileAnarchy/mobile-anarchy-widgets.git
 cd mobile-anarchy-widgets
 ./gradlew publishToMavenLocal
 ```

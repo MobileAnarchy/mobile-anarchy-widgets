@@ -53,7 +53,7 @@
     <string name="header_subtitle">Open source widgets for Android, since 2010.</string>
     <string name="source_hint">Each demo is one self-contained Activity — read it, copy it, ship it.</string>
     <string name="section_demos">Demos</string>
-    <string name="footer_note">MIT licensed · github.com/odedolive/mobile-anarchy-widgets</string>
+    <string name="footer_note">MIT licensed · github.com/MobileAnarchy/mobile-anarchy-widgets</string>
     <string name="nav_back">Back</string>
     <string name="section_options">Options</string>
     <string name="section_output">Output</string>
