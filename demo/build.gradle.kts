@@ -13,8 +13,8 @@ android {
         applicationId = "com.mobileanarchy.widgets.demo"
         minSdk = 21
         targetSdk = 36
-        versionCode = 2
-        versionName = "2.0.0"
+        versionCode = 3
+        versionName = "2.1.0"
     }
 
     buildFeatures {
@@ -46,6 +46,8 @@ dependencies {
     // Depending on the modules by project path keeps the demo honest: it only
     // ever sees the same public API a Maven consumer would.
     implementation(project(":joystick"))
+    implementation(project(":dpad"))
+    implementation(project(":throttle-slider"))
     implementation(project(":dockpanel"))
     implementation(project(":threshold-edittext"))
     implementation(project(":tiles-layout"))

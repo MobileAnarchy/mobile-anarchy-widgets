@@ -5,8 +5,12 @@ video walls: CCTV and NVR dashboards, multi-camera monitoring, streaming multivi
 displays.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:tiles-layout:2.0.0")
+implementation("com.mobileanarchy.widgets:tiles-layout:2.1.0")
 ```
+
+<p align="center">
+  <img src="images/video-wall.png" alt="TilesLayout showing a 2x2 CCTV camera grid" width="300">
+</p>
 
 ## Quick start
 

@@ -4,8 +4,12 @@ A non-modal panel that docks to any one of the four screen edges and retracts be
 handle.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:dockpanel:2.0.0")
+implementation("com.mobileanarchy.widgets:dockpanel:2.1.0")
 ```
+
+<p align="center">
+  <img src="images/dock-panel.png" alt="DockPanel retracted to the trailing edge over a live list" width="300">
+</p>
 
 ## Why not DrawerLayout or BottomSheet?
 
@@ -28,7 +32,7 @@ Put your content directly inside the tag:
     android:id="@+id/panel"
     android:layout_width="wrap_content"
     android:layout_height="match_parent"
-    app:dock_position="left"
+    app:dock_position="start"
     app:dock_open="true">
 
     <LinearLayout
@@ -72,7 +76,7 @@ All three accept an `animate` argument: `panel.close(animate = false)`.
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:dock_position="left">
+        app:dock_position="start">
         …
     </com.mobileanarchy.widgets.dockpanel.DockPanel>
 
@@ -82,6 +86,23 @@ All three accept an `animate` argument: `panel.close(animate = false)`.
 For a left or right panel use `layout_width="wrap_content"` and
 `layout_height="match_parent"`; for top or bottom, the reverse.
 `DockPanelDemoActivity` shows this being changed at runtime.
+
+## Right-to-left layouts
+
+`start` and `end` mirror with the layout direction: in an Arabic or Hebrew locale a `start`
+panel docks on the right, and its handle chevron points the correct way. Prefer them.
+
+`left` and `right` are absolute and never mirror. They exist for the cases where the edge is
+tied to something physical rather than to reading order — a control panel that matches a
+hardware layout, say.
+
+```kotlin
+panel.position = DockPanel.DockPosition.START  // mirrors
+panel.position = DockPanel.DockPosition.LEFT   // always the left edge
+```
+
+Note that `dock_position` tells the panel which way to retract; you still position the panel
+in its parent yourself, and `Gravity.START`/`END` mirror to match.
 
 ## Drag to toggle
 
@@ -95,7 +116,7 @@ belong to the content, so lists and sliders inside the panel still work.
 
 | Attribute | Format | Default | Description |
 |---|---|---|---|
-| `dock_position` | `left` \| `top` \| `right` \| `bottom` | `left` | Edge the panel docks to |
+| `dock_position` | `start` \| `top` \| `end` \| `bottom` \| `left` \| `right` | `start` | Edge the panel docks to |
 | `dock_open` | boolean | `true` | Whether it starts open |
 | `dock_animationDuration` | integer | `300` | Open/close duration in ms |
 | `dock_swipeToToggle` | boolean | `true` | Whether dragging the handle toggles the panel |

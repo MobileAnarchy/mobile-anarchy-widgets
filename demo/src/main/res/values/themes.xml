@@ -5,11 +5,18 @@
         <item name="colorPrimary">@color/brand</item>
         <item name="colorPrimaryDark">@color/brand_dark</item>
         <item name="colorAccent">@color/accent</item>
+        <!--
+          targetSdk 35+ forces edge-to-edge, so without this the content draws underneath
+          the status and navigation bars. The widgets themselves are inset-agnostic — this
+          is the host app's job, which is exactly how it should be.
+        -->
+        <item name="android:fitsSystemWindows">true</item>
     </style>
 
-    <!-- The video wall reads better edge to edge and dark, like real NVR software. -->
+    <!-- The video wall reads better dark, like real NVR software. -->
     <style name="Theme.WidgetsDemo.VideoWall" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/wall_background</item>
+        <item name="android:fitsSystemWindows">true</item>
     </style>
 
 </resources>

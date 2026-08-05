@@ -2,71 +2,131 @@ package com.mobileanarchy.widgets.demo
 
 import android.os.Bundle
 import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.ViewGroup
 import android.widget.FrameLayout
-import android.widget.Toast
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.mobileanarchy.widgets.demo.databinding.ActivityDockPanelBinding
 import com.mobileanarchy.widgets.dockpanel.DockPanel
 
 /**
- * A dock panel you can move between all four edges at runtime.
+ * A filter panel over a live list.
  *
- * Try dragging the handle rather than tapping it — the panel follows your finger and
- * settles based on where you let go, or on a flick.
+ * The thing to notice: while the panel is open you can still scroll the list behind it.
+ * That is the difference between `DockPanel` and `DrawerLayout` — no scrim, nothing
+ * blocked, so a panel can be a persistent tool rather than a modal detour.
+ *
+ * It also shows two widgets composing: the debounced [com.mobileanarchy.widgets.edittext.ThresholdEditText]
+ * inside the panel filters the list without firing a query per keystroke.
  */
 class DockPanelDemoActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityDockPanelBinding
+    private val adapter = ItemAdapter()
+
+    /** Stand-in dataset. In a real app this would come from a repository. */
+    private val allItems = List(120) { index ->
+        "%s %02d".format(PREFIXES[index % PREFIXES.size], index + 1)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityDockPanelBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.dockPanel.onStateChangeListener = object : DockPanel.OnStateChangeListener {
-            override fun onStateChanged(panel: DockPanel, open: Boolean) {
-                Toast.makeText(
-                    this@DockPanelDemoActivity,
-                    if (open) R.string.dock_state_open else R.string.dock_state_closed,
-                    Toast.LENGTH_SHORT,
-                ).show()
-            }
+        binding.list.layoutManager = LinearLayoutManager(this)
+        binding.list.adapter = adapter
+        applyFilter("")
+
+        // Fires 250ms after the user stops typing, not on every keystroke.
+        binding.filterField.doOnThresholdTextChanged { text ->
+            applyFilter(text?.toString().orEmpty())
         }
 
-        binding.dockLeft.setOnClickListener { moveTo(DockPanel.DockPosition.LEFT) }
+        binding.dockStart.setOnClickListener { moveTo(DockPanel.DockPosition.START) }
         binding.dockTop.setOnClickListener { moveTo(DockPanel.DockPosition.TOP) }
-        binding.dockRight.setOnClickListener { moveTo(DockPanel.DockPosition.RIGHT) }
+        binding.dockEnd.setOnClickListener { moveTo(DockPanel.DockPosition.END) }
         binding.dockBottom.setOnClickListener { moveTo(DockPanel.DockPosition.BOTTOM) }
+    }
 
-        binding.toggle.setOnClickListener { binding.dockPanel.toggle() }
+    private fun applyFilter(query: String) {
+        val matches = if (query.isBlank()) {
+            allItems
+        } else {
+            allItems.filter { it.contains(query, ignoreCase = true) }
+        }
+        adapter.submit(matches)
+        binding.resultCount.text =
+            getString(R.string.dock_filter_count, matches.size, allItems.size)
     }
 
     /**
-     * Moving the panel means two things: telling the panel which edge it belongs to, and
-     * telling its parent where to put it. The panel handles the first; the second is
-     * ordinary layout work, shown here so it is not a mystery.
+     * Moving the panel is two things: telling the panel which edge it belongs to, and
+     * telling its parent where to sit. The panel does the first; the second is ordinary
+     * layout work, spelled out here rather than hidden.
+     *
+     * START and END are used in preference to LEFT and RIGHT so the panel mirrors
+     * correctly in a right-to-left locale.
      */
     private fun moveTo(position: DockPanel.DockPosition) {
         binding.dockPanel.position = position
 
         val params = binding.dockPanel.layoutParams as FrameLayout.LayoutParams
-        when (position) {
-            DockPanel.DockPosition.LEFT, DockPanel.DockPosition.RIGHT -> {
-                params.width = FrameLayout.LayoutParams.WRAP_CONTENT
-                params.height = FrameLayout.LayoutParams.MATCH_PARENT
-            }
-
-            DockPanel.DockPosition.TOP, DockPanel.DockPosition.BOTTOM -> {
-                params.width = FrameLayout.LayoutParams.MATCH_PARENT
-                params.height = FrameLayout.LayoutParams.WRAP_CONTENT
-            }
+        if (position.isHorizontalEdge()) {
+            params.width = FrameLayout.LayoutParams.WRAP_CONTENT
+            params.height = FrameLayout.LayoutParams.MATCH_PARENT
+        } else {
+            params.width = FrameLayout.LayoutParams.MATCH_PARENT
+            params.height = FrameLayout.LayoutParams.WRAP_CONTENT
         }
         params.gravity = when (position) {
-            DockPanel.DockPosition.LEFT -> Gravity.START
-            DockPanel.DockPosition.RIGHT -> Gravity.END
+            DockPanel.DockPosition.START -> Gravity.START
+            DockPanel.DockPosition.END -> Gravity.END
+            DockPanel.DockPosition.LEFT -> Gravity.LEFT
+            DockPanel.DockPosition.RIGHT -> Gravity.RIGHT
             DockPanel.DockPosition.TOP -> Gravity.TOP
             DockPanel.DockPosition.BOTTOM -> Gravity.BOTTOM
         }
         binding.dockPanel.layoutParams = params
+    }
+
+    private fun DockPanel.DockPosition.isHorizontalEdge(): Boolean = this in setOf(
+        DockPanel.DockPosition.START,
+        DockPanel.DockPosition.END,
+        DockPanel.DockPosition.LEFT,
+        DockPanel.DockPosition.RIGHT,
+    )
+
+    /** The plainest adapter that will do the job. */
+    private class ItemAdapter : RecyclerView.Adapter<ItemAdapter.ViewHolder>() {
+
+        private var items: List<String> = emptyList()
+
+        class ViewHolder(val label: TextView) : RecyclerView.ViewHolder(label)
+
+        @SuppressWarnings("NotifyDataSetChanged")
+        fun submit(newItems: List<String>) {
+            items = newItems
+            notifyDataSetChanged()
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(android.R.layout.simple_list_item_1, parent, false) as TextView
+            return ViewHolder(view)
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            holder.label.text = items[position]
+        }
+
+        override fun getItemCount(): Int = items.size
+    }
+
+    private companion object {
+        val PREFIXES = listOf("Sensor", "Camera", "Relay", "Motor", "Beacon", "Gateway")
     }
 }

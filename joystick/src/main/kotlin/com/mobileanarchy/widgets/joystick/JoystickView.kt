@@ -18,6 +18,7 @@ import androidx.dynamicanimation.animation.FloatValueHolder
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.mobileanarchy.widgets.core.dpToPx
+import com.mobileanarchy.widgets.core.themeColor
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.hypot
@@ -279,17 +280,24 @@ public class JoystickView @JvmOverloads constructor(
 
     init {
         isFocusable = true
-        basePaint.color = baseColor
-        handlePaint.color = handleColor
+        // Pull defaults from the host's theme so an unstyled joystick still looks like it
+        // belongs in the app — and follows dark mode — without any configuration.
+        baseColor = context.themeColor(
+            androidx.appcompat.R.attr.colorControlNormal,
+            DEFAULT_BASE_COLOR,
+        )
+        handleColor = context.themeColor(
+            androidx.appcompat.R.attr.colorAccent,
+            DEFAULT_HANDLE_COLOR,
+        )
 
         if (contentDescription == null) {
             contentDescription = context.getString(R.string.maw_joystick_content_description)
         }
 
         context.withStyledAttributes(attrs, R.styleable.JoystickView, defStyleAttr, 0) {
-            baseColor = getColor(R.styleable.JoystickView_joystick_baseColor, DEFAULT_BASE_COLOR)
-            handleColor =
-                getColor(R.styleable.JoystickView_joystick_handleColor, DEFAULT_HANDLE_COLOR)
+            baseColor = getColor(R.styleable.JoystickView_joystick_baseColor, baseColor)
+            handleColor = getColor(R.styleable.JoystickView_joystick_handleColor, handleColor)
             borderColor =
                 getColor(R.styleable.JoystickView_joystick_borderColor, Color.TRANSPARENT)
             borderWidth =

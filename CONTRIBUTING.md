@@ -10,10 +10,14 @@ cd mobile-anarchy-widgets
 ./gradlew build
 ```
 
-You need JDK 17 or newer to build, plus **JDK 23 installed** to run the unit tests.
-Robolectric's bytecode instrumenter cannot read class files newer than the ASM version it
-ships with, so tests are pinned to a JDK 23 toolchain in `build-logic`. Gradle finds an
-installed JDK 23 automatically.
+The build pins itself to **JDK 23** via `gradle/gradle-daemon-jvm.properties`, and the
+Foojay toolchain resolver will download one if you do not have it — so in practice this
+should just work.
+
+The pin is not arbitrary. Two tools in the build fail outright on a JDK 25 runtime:
+Robolectric's ASM instrumenter (`Unsupported class file major version 69`) and Dokka's
+embedded Kotlin compiler (`IllegalArgumentException: 25.0.2`). Bytecode is still emitted for
+Java 17, so consumers are unaffected by any of this.
 
 Run the demo app:
 
@@ -36,6 +40,11 @@ Lint runs with `warningsAsErrors = true` for library modules.
 - Widgets should save and restore their own state.
 - Widgets should be usable from Java: `@JvmOverloads` on constructors, listener interfaces
   rather than Kotlin-only function types on the primary API.
+- Default colours should come from theme attributes via `Context.themeColor()`, not from
+  hardcoded hex, so an unstyled widget follows the host app and its dark theme.
+- A `ViewGroup` that owns internal children must override `addView` to route external
+  children where they belong. Getting this wrong is invisible in XML and breaks the moment
+  someone adds a child from code.
 - Prefer property animation and `androidx.transition` over `android.view.animation`. The
   legacy API animates where a view is drawn, not where it is — most of the bugs fixed in 2.0
   trace back to it.

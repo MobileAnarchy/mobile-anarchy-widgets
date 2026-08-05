@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:id="@+id/value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="monospace"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <com.mobileanarchy.widgets.throttle.ThrottleSlider
+        android:id="@+id/throttle"
+        android:layout_width="96dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:layout_weight="1"
+        app:throttle_bipolar="true"
+        app:throttle_fillColor="@color/joystick_handle"
+        app:throttle_handleColor="@color/joystick_base"
+        app:throttle_orientation="vertical" />
+
+    <Button
+        android:id="@+id/toggleBipolar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/throttle_bipolar_on" />
+
+    <Button
+        android:id="@+id/toggleDetents"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/throttle_detents_off" />
+
+    <Button
+        android:id="@+id/toggleSpring"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/throttle_spring_off" />
+
+</LinearLayout>

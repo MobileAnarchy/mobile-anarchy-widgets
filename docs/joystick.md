@@ -4,8 +4,12 @@ An on-screen joystick. The handle follows the user's finger inside a circular or
 boundary and springs back to centre when released.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:joystick:2.0.0")
+implementation("com.mobileanarchy.widgets:joystick:2.1.0")
 ```
+
+<p align="center">
+  <img src="images/joystick.png" alt="JoystickView with a live coordinate readout" width="300">
+</p>
 
 ## Quick start
 

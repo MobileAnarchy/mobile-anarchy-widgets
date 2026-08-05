@@ -12,6 +12,8 @@ dependencies {
     constraints {
         api("${project.property("GROUP")}:core:${project.property("VERSION_NAME")}")
         api("${project.property("GROUP")}:joystick:${project.property("VERSION_NAME")}")
+        api("${project.property("GROUP")}:dpad:${project.property("VERSION_NAME")}")
+        api("${project.property("GROUP")}:throttle-slider:${project.property("VERSION_NAME")}")
         api("${project.property("GROUP")}:dockpanel:${project.property("VERSION_NAME")}")
         api("${project.property("GROUP")}:threshold-edittext:${project.property("VERSION_NAME")}")
         api("${project.property("GROUP")}:tiles-layout:${project.property("VERSION_NAME")}")

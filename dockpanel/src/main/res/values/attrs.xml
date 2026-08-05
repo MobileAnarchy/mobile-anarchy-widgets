@@ -2,12 +2,21 @@
 <resources>
 
     <declare-styleable name="DockPanel">
-        <!-- Screen edge the panel docks to. -->
+        <!--
+          Screen edge the panel docks to. Prefer start/end over left/right: they mirror
+          automatically in right-to-left locales.
+        -->
         <attr name="dock_position">
-            <enum name="left" value="0" />
+            <!-- Leading edge: left in LTR, right in RTL. -->
+            <enum name="start" value="0" />
             <enum name="top" value="1" />
-            <enum name="right" value="2" />
+            <!-- Trailing edge: right in LTR, left in RTL. -->
+            <enum name="end" value="2" />
             <enum name="bottom" value="3" />
+            <!-- Always the physical left edge, whatever the layout direction. -->
+            <enum name="left" value="4" />
+            <!-- Always the physical right edge, whatever the layout direction. -->
+            <enum name="right" value="5" />
         </attr>
         <!-- Whether the panel starts open. Default true. -->
         <attr name="dock_open" format="boolean" />

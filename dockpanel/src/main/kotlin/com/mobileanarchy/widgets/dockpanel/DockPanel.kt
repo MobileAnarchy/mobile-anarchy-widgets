@@ -11,6 +11,7 @@ import android.view.MotionEvent
 import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.LinearLayout
@@ -51,15 +52,57 @@ public class DockPanel @JvmOverloads constructor(
     defStyleAttr: Int = 0,
 ) : LinearLayout(context, attrs, defStyleAttr) {
 
-    /** Which screen edge the panel is docked to. */
+    /**
+     * Which screen edge the panel is docked to.
+     *
+     * Prefer [START] and [END] over [LEFT] and [RIGHT]: they mirror automatically in
+     * right-to-left locales, so an Arabic or Hebrew layout docks the panel on the side the
+     * reader expects. [LEFT] and [RIGHT] stay put regardless of layout direction, which is
+     * occasionally what you want (a hardware-mapped control panel, say) and usually not.
+     */
     public enum class DockPosition {
-        LEFT, TOP, RIGHT, BOTTOM;
+        /** The leading edge: left in LTR layouts, right in RTL. */
+        START,
+
+        /** The top edge. */
+        TOP,
+
+        /** The trailing edge: right in LTR layouts, left in RTL. */
+        END,
+
+        /** The bottom edge. */
+        BOTTOM,
+
+        /** Always the left edge, regardless of layout direction. */
+        LEFT,
+
+        /** Always the right edge, regardless of layout direction. */
+        RIGHT,
+        ;
 
         /** True when the panel slides horizontally. */
-        internal val isHorizontal: Boolean get() = this == LEFT || this == RIGHT
+        internal val isHorizontal: Boolean
+            get() = this == START || this == END || this == LEFT || this == RIGHT
+
+        /**
+         * Collapses [START] and [END] into a concrete physical edge for the given layout
+         * direction, so the rest of the class only ever reasons about LEFT/TOP/RIGHT/BOTTOM.
+         */
+        internal fun resolve(isRtl: Boolean): DockPosition = when (this) {
+            START -> if (isRtl) RIGHT else LEFT
+            END -> if (isRtl) LEFT else RIGHT
+            else -> this
+        }
+
+        /**
+         * True when the panel retracts towards the top or left of the screen, which is what
+         * decides child order and which drag direction opens the panel.
+         */
+        internal fun retractsTowardsOrigin(isRtl: Boolean): Boolean =
+            resolve(isRtl).let { it == LEFT || it == TOP }
 
         internal companion object {
-            fun fromAttr(value: Int): DockPosition = entries.getOrElse(value) { LEFT }
+            fun fromAttr(value: Int): DockPosition = entries.getOrElse(value) { START }
         }
     }
 
@@ -83,7 +126,7 @@ public class DockPanel @JvmOverloads constructor(
     // =========================================================================
 
     /** Which edge the panel docks to. Changing this re-lays out the panel. */
-    public var position: DockPosition = DockPosition.LEFT
+    public var position: DockPosition = DockPosition.START
         set(value) {
             field = value
             applyPosition()
@@ -102,6 +145,13 @@ public class DockPanel @JvmOverloads constructor(
     public val isOpen: Boolean
         get() = openFraction > 0f
 
+    /**
+     * Current layout direction. Read through a property so [DockPosition.START] and
+     * [DockPosition.END] resolve correctly, including when the direction changes at runtime.
+     */
+    private val isRtlLayout: Boolean
+        get() = layoutDirection == LAYOUT_DIRECTION_RTL
+
     // =========================================================================
     // Animation state
     // =========================================================================
@@ -113,6 +163,12 @@ public class DockPanel @JvmOverloads constructor(
     private var contentNaturalSize: Int = 0
 
     private var animator: ValueAnimator? = null
+
+    /** True once the content container and handle are in place. */
+    private var isAssembled = false
+
+    /** Guards the re-entrant addView calls that assembly itself makes. */
+    private var isAssembling = false
 
     // =========================================================================
     // Drag tracking
@@ -164,32 +220,44 @@ public class DockPanel @JvmOverloads constructor(
             setOnClickListener { toggle() }
         }
 
-        applyPosition()
-    }
-
-    /**
-     * Adopts whatever the developer declared inside the tag as the panel's content, then
-     * assembles content + handle in the order the docking edge requires.
-     */
-    override fun onFinishInflate() {
-        super.onFinishInflate()
-
-        val declaredChildren = (0 until childCount).map { getChildAt(it) }
-        removeAllViews()
-        declaredChildren.forEach { child ->
-            contentContainer.addView(child, child.layoutParams ?: generateDefaultLayoutParams())
-        }
-
-        contentContainer.isVisible = openFraction > 0f
+        // Assemble immediately rather than waiting for onFinishInflate. Doing it here means
+        // addView() below can route every child — whether it came from XML or from code —
+        // into the content container by the same path.
         assembleChildren()
+        contentContainer.isVisible = openFraction > 0f
+        applyPosition()
         updateHandleAppearance()
     }
 
+    /**
+     * Routes children into the panel's content area.
+     *
+     * Without this, `panel.addView(view)` from code would add a sibling of the handle
+     * instead of panel content, and the panel would retract around it. Children declared
+     * inside the XML tag arrive here too, so both routes behave identically.
+     */
+    override fun addView(child: View, index: Int, params: ViewGroup.LayoutParams?) {
+        if (isAssembled && !isAssembling) {
+            contentContainer.addView(child, index, params)
+            return
+        }
+        super.addView(child, index, params)
+    }
+
+    override fun removeView(view: View) {
+        if (isAssembled && view !== contentContainer && view !== handle) {
+            contentContainer.removeView(view)
+            return
+        }
+        super.removeView(view)
+    }
+
     private fun assembleChildren() {
+        isAssembling = true
         removeAllViews()
         // The handle always sits on the *inner* side, so it stays on screen when the
         // content retracts past the edge.
-        if (position == DockPosition.LEFT || position == DockPosition.TOP) {
+        if (position.retractsTowardsOrigin(isRtlLayout)) {
             addView(contentContainer)
             addView(handle)
         } else {
@@ -197,17 +265,21 @@ public class DockPanel @JvmOverloads constructor(
             addView(contentContainer)
         }
         applyContentLayoutParams()
+        isAssembling = false
+        isAssembled = true
     }
 
     private fun applyPosition() {
         orientation = if (position.isHorizontal) HORIZONTAL else VERTICAL
         gravity = when (position) {
-            DockPosition.LEFT -> Gravity.START or Gravity.CENTER_VERTICAL
-            DockPosition.RIGHT -> Gravity.END or Gravity.CENTER_VERTICAL
+            DockPosition.START -> Gravity.START or Gravity.CENTER_VERTICAL
+            DockPosition.END -> Gravity.END or Gravity.CENTER_VERTICAL
+            DockPosition.LEFT -> Gravity.LEFT or Gravity.CENTER_VERTICAL
+            DockPosition.RIGHT -> Gravity.RIGHT or Gravity.CENTER_VERTICAL
             DockPosition.TOP -> Gravity.TOP or Gravity.CENTER_HORIZONTAL
             DockPosition.BOTTOM -> Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
         }
-        if (isNotEmpty()) {
+        if (isAssembled) {
             assembleChildren()
             updateHandleAppearance()
         }
@@ -351,11 +423,13 @@ public class DockPanel @JvmOverloads constructor(
      */
     private fun updateHandleAppearance() {
         // The default chevron points left at 0 degrees.
-        val closedRotation = when (position) {
+        val closedRotation = when (position.resolve(isRtlLayout)) {
             DockPosition.LEFT -> 0f
             DockPosition.RIGHT -> 180f
             DockPosition.TOP -> 90f
             DockPosition.BOTTOM -> 270f
+            // resolve() only ever returns a physical edge.
+            else -> 0f
         }
         handle.rotation = if (openFraction > 0.5f) closedRotation else closedRotation + 180f
         handle.contentDescription = context.getString(
@@ -405,7 +479,7 @@ public class DockPanel @JvmOverloads constructor(
                 val delta = current - dragStartCoordinate
                 // Dragging away from the docked edge opens the panel.
                 val directedDelta =
-                    if (position == DockPosition.LEFT || position == DockPosition.TOP) delta
+                    if (position.retractsTowardsOrigin(isRtlLayout)) delta
                     else -delta
                 setFraction(dragStartFraction + directedDelta / contentNaturalSize)
                 return true
@@ -444,7 +518,7 @@ public class DockPanel @JvmOverloads constructor(
             else -> tracker.yVelocity
         }
         val directedVelocity =
-            if (position == DockPosition.LEFT || position == DockPosition.TOP) velocity
+            if (position.retractsTowardsOrigin(isRtlLayout)) velocity
             else -velocity
 
         // A deliberate flick wins over where the finger happened to stop.

@@ -3,8 +3,12 @@
 An `EditText` that waits for the user to stop typing before telling you about it.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:threshold-edittext:2.0.0")
+implementation("com.mobileanarchy.widgets:threshold-edittext:2.1.0")
 ```
+
+<p align="center">
+  <img src="images/threshold.png" alt="ThresholdEditText logging keystrokes against debounced callbacks" width="300">
+</p>
 
 ## Quick start
 

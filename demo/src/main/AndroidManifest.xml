@@ -28,6 +28,21 @@
             android:screenOrientation="landscape" />
 
         <activity
+            android:name=".DpadDemoActivity"
+            android:label="@string/demo_dpad"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".ThrottleDemoActivity"
+            android:label="@string/demo_throttle"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".CockpitDemoActivity"
+            android:label="@string/demo_cockpit"
+            android:theme="@style/Theme.WidgetsDemo.VideoWall" />
+
+        <activity
             android:name=".DockPanelDemoActivity"
             android:label="@string/demo_dock_panel" />
 

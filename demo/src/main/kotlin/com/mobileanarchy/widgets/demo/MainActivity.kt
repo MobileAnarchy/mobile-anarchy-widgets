@@ -19,12 +19,15 @@ class MainActivity : AppCompatActivity() {
     )
 
     private val demos = listOf(
+        Demo(R.string.demo_cockpit, R.string.demo_cockpit_summary, CockpitDemoActivity::class.java),
         Demo(R.string.demo_joystick, R.string.demo_joystick_summary, JoystickDemoActivity::class.java),
         Demo(
             R.string.demo_dual_joystick,
             R.string.demo_dual_joystick_summary,
             DualJoystickDemoActivity::class.java,
         ),
+        Demo(R.string.demo_dpad, R.string.demo_dpad_summary, DpadDemoActivity::class.java),
+        Demo(R.string.demo_throttle, R.string.demo_throttle_summary, ThrottleDemoActivity::class.java),
         Demo(R.string.demo_video_wall, R.string.demo_video_wall_summary, VideoWallDemoActivity::class.java),
         Demo(R.string.demo_dock_panel, R.string.demo_dock_panel_summary, DockPanelDemoActivity::class.java),
         Demo(

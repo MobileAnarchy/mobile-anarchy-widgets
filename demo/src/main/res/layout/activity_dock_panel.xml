@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The DockPanel sits on top of the screen's normal content. Note that the content
-  underneath stays fully interactive while the panel is open — no scrim, no blocking.
+  A filter panel over a live list. This layout is the argument for DockPanel over
+  DrawerLayout: the list behind stays scrollable and interactive while the panel is open,
+  because there is no scrim and nothing is being blocked.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -11,53 +12,62 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:gravity="center"
-        android:orientation="vertical"
-        android:padding="32dp">
+        android:orientation="vertical">
 
         <TextView
-            android:layout_width="wrap_content"
+            android:id="@+id/resultCount"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="24dp"
-            android:gravity="center"
-            android:text="@string/dock_background_hint" />
+            android:background="@color/brand_dark"
+            android:fontFamily="monospace"
+            android:padding="12dp"
+            android:textColor="#FFFFFFFF"
+            android:textSize="13sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/list"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="72dp" />
 
         <LinearLayout
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:padding="8dp">
 
             <Button
-                android:id="@+id/dockLeft"
-                android:layout_width="wrap_content"
+                android:id="@+id/dockStart"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/dock_dock_left" />
 
             <Button
                 android:id="@+id/dockTop"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/dock_dock_top" />
 
             <Button
-                android:id="@+id/dockRight"
-                android:layout_width="wrap_content"
+                android:id="@+id/dockEnd"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/dock_dock_right" />
 
             <Button
                 android:id="@+id/dockBottom"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:text="@string/dock_dock_bottom" />
 
         </LinearLayout>
-
-        <Button
-            android:id="@+id/toggle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/dock_toggle" />
 
     </LinearLayout>
 
@@ -65,15 +75,15 @@
         android:id="@+id/dockPanel"
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
+        android:layout_gravity="end"
         app:dock_handleBackground="@color/brand_dark"
         app:dock_handleSize="44dp"
-        app:dock_open="true"
-        app:dock_position="left"
+        app:dock_open="false"
+        app:dock_position="end"
         app:dock_swipeToToggle="true">
 
-        <!-- Anything in here is the panel's content. -->
         <LinearLayout
-            android:layout_width="240dp"
+            android:layout_width="260dp"
             android:layout_height="match_parent"
             android:background="@color/panel_background"
             android:orientation="vertical"
@@ -82,7 +92,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/dock_panel_title"
+                android:text="@string/dock_filter_title"
                 android:textColor="#FFFFFFFF"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -90,10 +100,23 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/dock_panel_body"
-                android:textColor="#CCFFFFFF"
-                android:textSize="14sp" />
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/dock_filter_hint"
+                android:textColor="#99FFFFFF"
+                android:textSize="12sp" />
+
+            <!-- Two widgets working together: the debounced field filters the list. -->
+            <com.mobileanarchy.widgets.edittext.ThresholdEditText
+                android:id="@+id/filterField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/threshold_hint"
+                android:inputType="text"
+                android:singleLine="true"
+                android:textColor="#FFFFFFFF"
+                android:textColorHint="#66FFFFFF"
+                app:threshold_delay="250" />
 
         </LinearLayout>
 

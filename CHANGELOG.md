@@ -3,6 +3,48 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-08-05
+
+### Added
+
+- **`DpadView`** (`com.mobileanarchy.widgets:dpad`) — a directional pad reporting discrete
+  4-way or 8-way input, with a centre dead zone, optional auto-repeat while held, sliding
+  between arms without lifting, and hardware `KEYCODE_DPAD_*` support so a physical
+  controller drives the same listener.
+- **`ThrottleSlider`** (`com.mobileanarchy.widgets:throttle-slider`) — a vertical or
+  horizontal throttle axis. Unipolar (`0`..`1`) or bipolar (`-1`..`1`) with the fill running
+  outward from centre, optional detents with haptic ticks, a soft centre notch on bipolar
+  sliders, and optional spring return to zero on release.
+- **API documentation.** Dokka is wired up and every published artifact now ships a
+  javadoc jar — which Maven Central requires and 2.0.0 was missing.
+- **RTL support in `DockPanel`.** `DockPosition.START` and `END` mirror with the layout
+  direction; `LEFT` and `RIGHT` remain absolute for the cases that want a fixed edge.
+- **Theme-aware defaults.** Widgets resolve their default colours from the host theme
+  (`colorAccent`, `colorControlNormal`) instead of painting themselves a fixed grey, so an
+  unstyled widget follows the app's palette and dark mode.
+- A **cockpit demo** composing five widgets on one screen, plus demos for the two new
+  widgets. The `DockPanel` demo is now a filter panel over a live list, which actually
+  demonstrates its non-modal behaviour.
+- Screenshots throughout the README and per-widget docs.
+- 44 more unit tests, including the first coverage for `DockPanel`.
+
+### Fixed
+
+- **`DockPanel.addView()` from code no longer breaks the panel.** Children added
+  programmatically became siblings of the handle instead of panel content, so the panel
+  retracted around them. Both XML and programmatic children now route to the content area.
+- The build pins a **JDK 23 toolchain** for compilation, tests and documentation, so it no
+  longer depends on which JDK happens to run the Gradle daemon. Robolectric and Dokka both
+  fail outright on a JDK 25 runtime.
+- Demo app content no longer draws underneath the system bars on targetSdk 35+.
+
+### Known gaps
+
+- Binary-compatibility validation is not yet enabled. Both
+  `binary-compatibility-validator` and Kotlin's own `abiValidation` are currently
+  incompatible with AGP 9's built-in Kotlin support; see the TODO in
+  `build-logic/src/main/kotlin/mobileanarchy.library.gradle.kts`.
+
 ## [2.0.0] — 2026-08-03
 
 The first release in fifteen years. A full Kotlin rewrite of the original Google Code

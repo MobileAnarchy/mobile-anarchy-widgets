@@ -9,6 +9,8 @@
 
 - [JoystickView](joystick.md) — on-screen joystick, single or twin-stick, differential drive
 - [TilesLayout](tiles-layout.md) — animated layout presets for video walls and CCTV grids
+- [DpadView](dpad.md) — discrete 4- or 8-way directional pad with auto-repeat
+- [ThrottleSlider](throttle-slider.md) — bipolar throttle axis with detents and spring return
 - [DockPanel](dock-panel.md) — retractable panel on any of the four edges
 - [ThresholdEditText](threshold-edittext.md) — debounced text input
 

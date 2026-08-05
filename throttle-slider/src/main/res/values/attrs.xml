@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <declare-styleable name="ThrottleSlider">
+        <!-- Which way the axis runs. -->
+        <attr name="throttle_orientation">
+            <!-- Bottom to top; the natural shape for a throttle. -->
+            <enum name="vertical" value="0" />
+            <!-- Left to right. -->
+            <enum name="horizontal" value="1" />
+        </attr>
+        <!-- True for a -1..1 forward/reverse axis, false for 0..1. Default false. -->
+        <attr name="throttle_bipolar" format="boolean" />
+        <!-- Evenly spaced detents to snap to. 0 (default) means continuous travel. -->
+        <attr name="throttle_detentCount" format="integer" />
+        <!-- Whether the handle springs back to zero on release. Default false. -->
+        <attr name="throttle_returnToZero" format="boolean" />
+        <!-- Whether crossing a detent fires a haptic tick. Default true. -->
+        <attr name="throttle_hapticFeedback" format="boolean" />
+        <!-- Starting value. -->
+        <attr name="throttle_value" format="float" />
+        <!-- Colour of the track behind the handle. -->
+        <attr name="throttle_trackColor" format="color" />
+        <!-- Colour of the filled portion of the track. -->
+        <attr name="throttle_fillColor" format="color" />
+        <!-- Colour of the draggable handle. -->
+        <attr name="throttle_handleColor" format="color" />
+    </declare-styleable>
+
+</resources>

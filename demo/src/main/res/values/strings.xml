@@ -13,6 +13,42 @@
     <string name="demo_video_wall">Tiles Layout — Video Wall</string>
     <string name="demo_video_wall_summary">Animated camera grid presets, tap to zoom</string>
 
+    <string name="demo_dpad">D-Pad</string>
+    <string name="demo_dpad_summary">Discrete 8-way input with auto-repeat</string>
+    <string name="demo_throttle">Throttle Slider</string>
+    <string name="demo_throttle_summary">Bipolar axis with detents and spring return</string>
+    <string name="demo_cockpit">Rover Cockpit</string>
+    <string name="demo_cockpit_summary">Every control widget working together</string>
+
+    <!-- D-pad demo -->
+    <string name="dpad_direction">%1$s</string>
+    <string name="dpad_vector">x %1$d   y %2$d</string>
+    <string name="dpad_mode_four">Mode: 4-way</string>
+    <string name="dpad_mode_eight">Mode: 8-way</string>
+    <string name="dpad_repeat_on">Auto-repeat: on</string>
+    <string name="dpad_repeat_off">Auto-repeat: off</string>
+    <string name="dpad_press_count">presses: %1$d</string>
+
+    <!-- Throttle demo -->
+    <string name="throttle_value">%1$.2f</string>
+    <string name="throttle_bipolar_on">Bipolar: on (−1…1)</string>
+    <string name="throttle_bipolar_off">Bipolar: off (0…1)</string>
+    <string name="throttle_detents_on">Detents: 5</string>
+    <string name="throttle_detents_off">Detents: continuous</string>
+    <string name="throttle_spring_on">Return to zero: on</string>
+    <string name="throttle_spring_off">Return to zero: off</string>
+
+    <!-- Cockpit demo -->
+    <string name="cockpit_telemetry">HEADING %1$03.0f°\nSPEED   %2$+.2f\nSTEER   %3$+d</string>
+    <string name="cockpit_panel_title">Telemetry</string>
+    <string name="cockpit_hint">Drive with the stick, throttle on the right, d-pad for step moves. Drag the panel handle.</string>
+    <string name="cockpit_step">step %1$s</string>
+
+    <!-- Dock panel demo -->
+    <string name="dock_filter_title">Filters</string>
+    <string name="dock_filter_hint">Type to filter the list behind the panel — it stays live while the panel is open.</string>
+    <string name="dock_filter_count">%1$d of %2$d shown</string>
+
     <string name="header_subtitle">Open source widgets for Android, since 2010.</string>
     <string name="source_hint">Each demo is one self-contained Activity — read it, copy it, ship it.</string>
 
