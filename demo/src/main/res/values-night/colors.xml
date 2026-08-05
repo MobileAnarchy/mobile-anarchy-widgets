@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dark counterparts. In M3 dark schemes the primary and container roles swap tonal
+  positions: primary becomes light enough to read on a dark surface, and the container
+  becomes the dark one.
+-->
+<resources>
+
+    <color name="md_primary">#FFB59C</color>
+    <color name="md_on_primary">#5E1A04</color>
+    <color name="md_primary_container">#7E2B0B</color>
+    <color name="md_on_primary_container">#FFDBCF</color>
+
+    <color name="md_secondary">#E7BEAE</color>
+    <color name="md_on_secondary">#442A20</color>
+    <color name="md_secondary_container">#4A3931</color>
+    <color name="md_on_secondary_container">#FFDBCF</color>
+
+    <color name="md_tertiary">#A5D396</color>
+    <color name="md_on_tertiary">#11380D</color>
+    <color name="md_tertiary_container">#284F22</color>
+    <color name="md_on_tertiary_container">#C0EFB1</color>
+
+    <color name="md_background">#14120F</color>
+    <color name="md_on_background">#EAE4E0</color>
+    <color name="md_surface">#14120F</color>
+    <color name="md_on_surface">#EAE4E0</color>
+    <color name="md_surface_variant">#494340</color>
+    <color name="md_on_surface_variant">#CDC5C0</color>
+    <color name="md_surface_container">#211E1B</color>
+    <color name="md_surface_container_high">#2C2825</color>
+    <color name="md_outline">#A08D87</color>
+    <color name="md_outline_variant">#494340</color>
+
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+
+    <color name="wall_background">#0E0E10</color>
+    <color name="wall_tile">#1C1C21</color>
+    <color name="wall_tile_border">#33333C</color>
+    <!-- Inert control bodies: light enough to see against a tile, dark enough to recede. -->
+    <color name="wall_control">#2A2A33</color>
+    <color name="wall_live">#4CD964</color>
+    <color name="wall_on_surface">#ECECF0</color>
+    <color name="wall_on_surface_variant">#9A9AA6</color>
+
+</resources>

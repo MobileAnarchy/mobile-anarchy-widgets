@@ -36,6 +36,9 @@ class VideoWallDemoActivity : AppCompatActivity() {
         binding = ActivityVideoWallBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.appBar.toolbar.setTitle(R.string.demo_video_wall)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+
         addCameras(CAMERA_COUNT)
 
         // Tapping a tile maximises it; tapping the maximised tile returns to the grid.
@@ -72,11 +75,13 @@ class VideoWallDemoActivity : AppCompatActivity() {
 
     private fun updatePresetLabel() {
         val focused = binding.videoWall.focusedTileIndex
+        // Title carries the state; the line beneath carries the affordance. Cramming both
+        // into one string made neither easy to scan.
         binding.presetLabel.text = when {
             focused >= 0 -> getString(R.string.wall_focused, focused + 1)
-            else -> getString(R.string.wall_preset, binding.videoWall.preset.name) +
-                "   " + getString(R.string.wall_focus_hint)
+            else -> getString(R.string.wall_preset, binding.videoWall.preset.name)
         }
+        binding.presetHint.setText(R.string.wall_focus_hint)
     }
 
     private companion object {

@@ -29,6 +29,10 @@ class CockpitDemoActivity : AppCompatActivity() {
         binding = ActivityCockpitBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.appBar.toolbar.setTitle(R.string.demo_cockpit)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+        binding.content.padForBottomSystemBars()
+
         addCameras()
 
         // The stick steers. Only the X axis matters here; the throttle owns speed.

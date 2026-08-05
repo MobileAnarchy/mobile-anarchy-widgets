@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.mobileanarchy.widgets.demo.databinding.ActivityDockPanelBinding
@@ -37,6 +38,11 @@ class DockPanelDemoActivity : AppCompatActivity() {
         binding = ActivityDockPanelBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.appBar.toolbar.setTitle(R.string.demo_dock_panel)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+        binding.positionCard.padForBottomSystemBars()
+        binding.edgeGroup.check(R.id.dockEnd)
+
         binding.list.layoutManager = LinearLayoutManager(this)
         binding.list.adapter = adapter
         applyFilter("")
@@ -46,10 +52,17 @@ class DockPanelDemoActivity : AppCompatActivity() {
             applyFilter(text?.toString().orEmpty())
         }
 
-        binding.dockStart.setOnClickListener { moveTo(DockPanel.DockPosition.START) }
-        binding.dockTop.setOnClickListener { moveTo(DockPanel.DockPosition.TOP) }
-        binding.dockEnd.setOnClickListener { moveTo(DockPanel.DockPosition.END) }
-        binding.dockBottom.setOnClickListener { moveTo(DockPanel.DockPosition.BOTTOM) }
+        binding.edgeGroup.addOnButtonCheckedListener { _, checkedId, isChecked ->
+            if (!isChecked) return@addOnButtonCheckedListener
+            moveTo(
+                when (checkedId) {
+                    R.id.dockStart -> DockPanel.DockPosition.START
+                    R.id.dockTop -> DockPanel.DockPosition.TOP
+                    R.id.dockBottom -> DockPanel.DockPosition.BOTTOM
+                    else -> DockPanel.DockPosition.END
+                },
+            )
+        }
     }
 
     private fun applyFilter(query: String) {
@@ -61,6 +74,11 @@ class DockPanelDemoActivity : AppCompatActivity() {
         adapter.submit(matches)
         binding.resultCount.text =
             getString(R.string.dock_filter_count, matches.size, allItems.size)
+
+        // A chip beats a toast for showing an active filter: it persists, and it says what
+        // the filter actually is.
+        binding.filterChip.isVisible = query.isNotBlank()
+        if (query.isNotBlank()) binding.filterChip.text = query
     }
 
     /**
@@ -115,7 +133,7 @@ class DockPanelDemoActivity : AppCompatActivity() {
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
             val view = LayoutInflater.from(parent.context)
-                .inflate(android.R.layout.simple_list_item_1, parent, false) as TextView
+                .inflate(R.layout.item_device, parent, false) as TextView
             return ViewHolder(view)
         }
 

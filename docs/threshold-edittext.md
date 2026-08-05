@@ -3,7 +3,7 @@
 An `EditText` that waits for the user to stop typing before telling you about it.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:threshold-edittext:2.1.0")
+implementation("com.mobileanarchy.widgets:threshold-edittext:2.1.1")
 ```
 
 <p align="center">

@@ -3,64 +3,114 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp">
+    android:orientation="vertical">
 
-    <TextView
+    <include
+        android:id="@+id/appBar"
+        layout="@layout/include_toolbar" />
+
+    <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:alpha="0.75"
-        android:text="@string/threshold_explainer"
-        android:textSize="13sp" />
-
-    <com.mobileanarchy.widgets.edittext.ThresholdEditText
-        android:id="@+id/searchField"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="@string/threshold_hint"
-        android:imeOptions="actionSearch"
-        android:inputType="text"
-        android:singleLine="true"
-        app:threshold_delay="400"
-        app:threshold_fireImmediatelyWhenEmpty="true" />
-
-    <SeekBar
-        android:id="@+id/delaySlider"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:max="1500"
-        android:progress="400" />
-
-    <TextView
-        android:id="@+id/delayLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="monospace"
-        android:textSize="13sp" />
-
-    <Button
-        android:id="@+id/clearLog"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="@string/threshold_clear_log" />
-
-    <ScrollView
-        android:id="@+id/logScroller"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="8dp">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="16dp">
 
         <TextView
-            android:id="@+id/log"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:textSize="12sp" />
+            android:layout_marginBottom="16dp"
+            android:text="@string/threshold_explainer"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
 
-    </ScrollView>
+        <!-- An outlined text field is the M3 default for a form input, and it gives the
+             debounced field a proper label rather than a hint that vanishes on focus. -->
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/threshold_hint"
+            app:startIconDrawable="@drawable/ic_search">
+
+            <com.mobileanarchy.widgets.edittext.ThresholdEditText
+                android:id="@+id/searchField"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:singleLine="true"
+                app:threshold_delay="400"
+                app:threshold_fireImmediatelyWhenEmpty="true" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/delayLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/delaySlider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/threshold_delay_content_description"
+            android:stepSize="50"
+            android:value="400"
+            android:valueFrom="0"
+            android:valueTo="1500" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/threshold_log_label"
+                android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/clearLog"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/threshold_clear_log" />
+
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.WidgetsDemo.Card"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <ScrollView
+                android:id="@+id/logScroller"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/log"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="3dp"
+                    android:textAppearance="@style/TextAppearance.WidgetsDemo.ReadoutDetail" />
+
+            </ScrollView>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
 
 </LinearLayout>

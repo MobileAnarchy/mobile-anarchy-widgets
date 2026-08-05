@@ -2,7 +2,6 @@ package com.mobileanarchy.widgets.demo
 
 import android.os.Bundle
 import android.os.SystemClock
-import android.widget.SeekBar
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doOnTextChanged
 import com.mobileanarchy.widgets.demo.databinding.ActivityThresholdBinding
@@ -26,6 +25,10 @@ class ThresholdEditTextDemoActivity : AppCompatActivity() {
         binding = ActivityThresholdBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.appBar.toolbar.setTitle(R.string.demo_threshold)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+        binding.content.padForBottomSystemBars()
+
         updateDelayLabel(binding.searchField.threshold.toInt())
 
         // Fires on every single keystroke.
@@ -41,16 +44,11 @@ class ThresholdEditTextDemoActivity : AppCompatActivity() {
             appendLog(getString(R.string.threshold_fired, elapsed, text))
         }
 
-        binding.delaySlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
-            override fun onProgressChanged(bar: SeekBar, progress: Int, fromUser: Boolean) {
-                // The threshold can be changed at any time; it applies to the next keystroke.
-                binding.searchField.threshold = progress.toLong()
-                updateDelayLabel(progress)
-            }
-
-            override fun onStartTrackingTouch(bar: SeekBar) = Unit
-            override fun onStopTrackingTouch(bar: SeekBar) = Unit
-        })
+        binding.delaySlider.addOnChangeListener { _, value, _ ->
+            // The threshold can be changed at any time; it applies to the next keystroke.
+            binding.searchField.threshold = value.toLong()
+            updateDelayLabel(value.toInt())
+        }
 
         binding.clearLog.setOnClickListener {
             logLines.clear()

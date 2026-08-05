@@ -7,6 +7,7 @@ constraintlayout = "2.2.1"
 dynamicanimation = "1.1.0"
 transition = "1.6.0"
 recyclerview = "1.4.0"
+material = "1.13.0"
 junit = "4.13.2"
 robolectric = "4.14.1"
 androidxTestCore = "1.7.0"
@@ -20,6 +21,7 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 androidx-dynamicanimation = { group = "androidx.dynamicanimation", name = "dynamicanimation", version.ref = "dynamicanimation" }
 androidx-transition = { group = "androidx.transition", name = "transition", version.ref = "transition" }
 androidx-recyclerview = { group = "androidx.recyclerview", name = "recyclerview", version.ref = "recyclerview" }
+material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 
 # Exposed as artifacts so the build-logic convention plugins can compile against them.
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }

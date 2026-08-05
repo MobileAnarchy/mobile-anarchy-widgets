@@ -13,8 +13,8 @@ android {
         applicationId = "com.mobileanarchy.widgets.demo"
         minSdk = 21
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1.0"
+        versionCode = 4
+        versionName = "2.1.1"
     }
 
     buildFeatures {
@@ -56,4 +56,5 @@ dependencies {
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.constraintlayout)
     implementation(libs.androidx.recyclerview)
+    implementation(libs.material)
 }

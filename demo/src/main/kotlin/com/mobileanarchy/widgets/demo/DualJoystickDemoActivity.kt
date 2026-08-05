@@ -15,6 +15,13 @@ class DualJoystickDemoActivity : AppCompatActivity() {
         val binding = ActivityDualJoystickBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.appBar.toolbar.setTitle(R.string.demo_dual_joystick)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+        binding.content.padForBottomSystemBars()
+
+        binding.leftReadout.text = getString(R.string.dual_left_readout, 0, 0)
+        binding.rightReadout.text = getString(R.string.dual_right_readout, 0, 0)
+
         // Each stick is an ordinary JoystickView, so everything from the single-stick
         // demo applies to each one individually.
         binding.dualJoystick.leftJoystick.doOnMoved { x, y ->

@@ -10,7 +10,9 @@ import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
 import android.view.View
 import androidx.core.content.withStyledAttributes
+import androidx.core.graphics.withClip
 import com.mobileanarchy.widgets.core.dpToPx
+import com.mobileanarchy.widgets.core.neutralSurfaceColor
 import com.mobileanarchy.widgets.core.themeColor
 import kotlin.math.atan2
 import kotlin.math.hypot
@@ -157,12 +159,11 @@ public class DpadView @JvmOverloads constructor(
 
     init {
         isFocusable = true
-        padColor = context.themeColor(
-            androidx.appcompat.R.attr.colorControlNormal,
-            DEFAULT_PAD_COLOR,
-        )
+        // The body is inert, so it takes a neutral; the held arm is the feedback, so it
+        // takes the app's primary colour.
+        padColor = context.neutralSurfaceColor()
         pressedColor = context.themeColor(
-            androidx.appcompat.R.attr.colorAccent,
+            androidx.appcompat.R.attr.colorPrimary,
             DEFAULT_PRESSED_COLOR,
         )
 
@@ -224,15 +225,23 @@ public class DpadView @JvmOverloads constructor(
         rebuildPadPath()
     }
 
-    /** Builds the plus-shaped body once per size change rather than once per frame. */
+    /**
+     * Builds the plus-shaped body once per size change rather than once per frame.
+     *
+     * The two arms are rounded rectangles, so the four outer tips are soft while the inner
+     * corners stay square where the arms meet — which is what a physical d-pad looks like.
+     */
     private fun rebuildPadPath() {
         padPath.reset()
         val half = armWidth / 2f
-        padPath.addRect(
-            centerX - radius, centerY - half, centerX + radius, centerY + half, Path.Direction.CW,
+        val corner = armWidth * ARM_CORNER_RATIO
+        padPath.addRoundRect(
+            centerX - radius, centerY - half, centerX + radius, centerY + half,
+            corner, corner, Path.Direction.CW,
         )
-        padPath.addRect(
-            centerX - half, centerY - radius, centerX + half, centerY + radius, Path.Direction.CW,
+        padPath.addRoundRect(
+            centerX - half, centerY - radius, centerX + half, centerY + radius,
+            corner, corner, Path.Direction.CW,
         )
     }
 
@@ -246,9 +255,12 @@ public class DpadView @JvmOverloads constructor(
         val current = direction
         if (current == Direction.NONE) return
 
-        // Highlight the arm or arms making up the held direction.
-        if (current.x != 0) drawHorizontalArm(canvas, current.x)
-        if (current.y != 0) drawVerticalArm(canvas, current.y)
+        // Clip to the pad so the highlight picks up the body's rounded tips exactly,
+        // rather than trying to match them with a second set of rounded rectangles.
+        canvas.withClip(padPath) {
+            if (current.x != 0) drawHorizontalArm(this, current.x)
+            if (current.y != 0) drawVerticalArm(this, current.y)
+        }
     }
 
     private fun drawHorizontalArm(canvas: Canvas, x: Int) {
@@ -427,6 +439,7 @@ public class DpadView @JvmOverloads constructor(
         const val INVALID_POINTER_ID = -1
         const val DEFAULT_SIZE_DP = 160f
         const val ARM_WIDTH_RATIO = 0.62f
+        const val ARM_CORNER_RATIO = 0.22f
         const val DEFAULT_DEAD_ZONE_RATIO = 0.18f
         const val DEFAULT_REPEAT_DELAY_MS = 400L
         const val DEFAULT_PAD_COLOR = 0xFF616161.toInt()

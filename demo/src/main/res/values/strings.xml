@@ -21,10 +21,11 @@
     <string name="demo_cockpit_summary">Every control widget working together</string>
 
     <!-- D-pad demo -->
-    <string name="dpad_direction">%1$s</string>
+    
+    <string name="dpad_idle">Press a direction</string>
     <string name="dpad_vector">x %1$d   y %2$d</string>
-    <string name="dpad_mode_four">Mode: 4-way</string>
-    <string name="dpad_mode_eight">Mode: 8-way</string>
+    <string name="dpad_mode_four">4-way</string>
+    <string name="dpad_mode_eight">8-way</string>
     <string name="dpad_repeat_on">Auto-repeat: on</string>
     <string name="dpad_repeat_off">Auto-repeat: off</string>
     <string name="dpad_press_count">presses: %1$d</string>
@@ -51,6 +52,11 @@
 
     <string name="header_subtitle">Open source widgets for Android, since 2010.</string>
     <string name="source_hint">Each demo is one self-contained Activity — read it, copy it, ship it.</string>
+    <string name="section_demos">Demos</string>
+    <string name="footer_note">MIT licensed · github.com/odedolive/mobile-anarchy-widgets</string>
+    <string name="nav_back">Back</string>
+    <string name="section_options">Options</string>
+    <string name="section_output">Output</string>
 
     <!-- Joystick demo -->
     <string name="joystick_readout">x %1$d   y %2$d</string>
@@ -68,9 +74,9 @@
     <string name="dual_right_readout">RIGHT\nx %1$d\ny %2$d</string>
 
     <!-- Dock panel demo -->
-    <string name="dock_dock_left">Left</string>
+    <string name="dock_dock_start">Start</string>
     <string name="dock_dock_top">Top</string>
-    <string name="dock_dock_right">Right</string>
+    <string name="dock_dock_end">End</string>
     <string name="dock_dock_bottom">Bottom</string>
     <string name="dock_toggle">Toggle</string>
     <string name="dock_panel_title">Panel content</string>
@@ -93,4 +99,15 @@
     <string name="wall_cycle">Next layout</string>
     <string name="wall_focus_hint">Tap a camera to maximise it</string>
     <string name="wall_focused">CAM %1$02d — tap again to go back</string>
+
+    <string name="dock_edge_label">Dock to edge</string>
+    <string name="dock_no_filter">No filter</string>
+    <string name="threshold_log_label">Callback log</string>
+    <string name="threshold_delay_content_description">Debounce delay in milliseconds</string>
+    <string name="dpad_mode_label">Directions reported</string>
+    <string name="dpad_vector_placeholder">x 0   y 0</string>
+    <string name="dpad_press_count_placeholder">presses: 0</string>
+    <string name="wall_live">LIVE</string>
+    <string name="throttle_range_bipolar">range −1.00 … 1.00</string>
+    <string name="throttle_range_unipolar">range 0.00 … 1.00</string>
 </resources>

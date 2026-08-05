@@ -40,7 +40,7 @@
         <activity
             android:name=".CockpitDemoActivity"
             android:label="@string/demo_cockpit"
-            android:theme="@style/Theme.WidgetsDemo.VideoWall" />
+            android:theme="@style/Theme.WidgetsDemo.Instrument" />
 
         <activity
             android:name=".DockPanelDemoActivity"
@@ -54,7 +54,7 @@
         <activity
             android:name=".VideoWallDemoActivity"
             android:label="@string/demo_video_wall"
-            android:theme="@style/Theme.WidgetsDemo.VideoWall" />
+            android:theme="@style/Theme.WidgetsDemo.Instrument" />
 
     </application>
 

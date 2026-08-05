@@ -1,66 +1,147 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Everything the joystick needs is set here in XML. The Activity only reads values
-  back out and flips a few options, so this file is the important half of the demo.
+  Layout follows the way the screen is actually used: the widget sits in the middle where
+  the thumb lands, the readout it drives sits directly above it, and the options that change
+  its behaviour are grouped below and out of the way.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/readout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="monospace"
-        android:text="@string/joystick_idle"
-        android:textSize="22sp"
-        android:textStyle="bold" />
+    <include
+        android:id="@+id/appBar"
+        layout="@layout/include_toolbar" />
 
-    <TextView
-        android:id="@+id/detail"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:alpha="0.7"
-        android:fontFamily="monospace"
-        android:textSize="14sp" />
-
-    <com.mobileanarchy.widgets.joystick.JoystickView
-        android:id="@+id/joystick"
-        android:layout_width="280dp"
-        android:layout_height="280dp"
-        android:layout_marginTop="24dp"
-        app:joystick_autoRecenter="true"
-        app:joystick_baseColor="@color/joystick_base"
-        app:joystick_borderColor="@color/joystick_border"
-        app:joystick_borderWidth="2dp"
-        app:joystick_coordinateSystem="cartesian"
-        app:joystick_handleColor="@color/joystick_handle"
-        app:joystick_handleRadiusRatio="0.28"
-        app:joystick_movementConstraint="circle"
-        app:joystick_movementRange="100" />
-
-    <Button
-        android:id="@+id/toggleConstraint"
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scroller"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:text="@string/joystick_constraint_circle" />
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="24dp">
 
-    <Button
-        android:id="@+id/toggleCoordinates"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/joystick_coords_cartesian" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp">
 
-    <Button
-        android:id="@+id/toggleRecenter"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/joystick_recenter_on" />
+            <!-- Readout card: the value is the hero, so it gets display type. -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WidgetsDemo.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="@string/section_output"
+                        android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+                    <TextView
+                        android:id="@+id/readout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/joystick_idle"
+                        android:textAppearance="@style/TextAppearance.WidgetsDemo.Readout" />
+
+                    <TextView
+                        android:id="@+id/detail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textAppearance="@style/TextAppearance.WidgetsDemo.ReadoutDetail" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.mobileanarchy.widgets.joystick.JoystickView
+                android:id="@+id/joystick"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="28dp"
+                app:joystick_autoRecenter="true"
+                app:joystick_borderWidth="2dp"
+                app:joystick_coordinateSystem="cartesian"
+                app:joystick_handleRadiusRatio="0.28"
+                app:joystick_movementConstraint="circle"
+                app:joystick_movementRange="100" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="@string/section_options"
+                android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+            <!--
+              Toggles rather than buttons: each of these is a state you can see, not an
+              action you fire, and a button labelled with its own current state is a
+              classic source of "wait, is that on or off?".
+            -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.WidgetsDemo.Card.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/constraintSwitch"
+                        style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:minHeight="56dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/joystick_constraint_circle" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/coordinatesSwitch"
+                        style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="56dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/joystick_coords_cartesian" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/recenterSwitch"
+                        style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:minHeight="56dp"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:text="@string/joystick_recenter_on" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
 
 </LinearLayout>

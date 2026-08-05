@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Stands in for a camera feed. In a real app this would host a SurfaceView or a
-  media3 PlayerView; TilesLayout does not care what a tile contains.
+  Stands in for a camera feed. In a real app this would host a SurfaceView or a media3
+  PlayerView; TilesLayout does not care what a tile contains.
+
+  The label sits bottom-left and the status dot top-right, matching where real NVR software
+  puts them — camera identity where you scan for it, health where you glance for it.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -12,19 +15,39 @@
         android:id="@+id/cameraLabel"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:alpha="0.85"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="10dp"
         android:fontFamily="monospace"
-        android:textColor="#FFFFFFFF"
-        android:textSize="16sp"
+        android:letterSpacing="0.05"
+        android:textColor="@color/wall_on_surface"
+        android:textSize="13sp"
         android:textStyle="bold" />
 
-    <View
-        android:layout_width="8dp"
-        android:layout_height="8dp"
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_gravity="top|end"
-        android:layout_margin="8dp"
-        android:background="@drawable/bg_live_dot"
-        android:contentDescription="@null" />
+        android:layout_margin="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:background="@drawable/bg_live_dot"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:fontFamily="monospace"
+            android:letterSpacing="0.1"
+            android:text="@string/wall_live"
+            android:textColor="@color/wall_live"
+            android:textSize="9sp"
+            android:textStyle="bold" />
+
+    </LinearLayout>
 
 </FrameLayout>

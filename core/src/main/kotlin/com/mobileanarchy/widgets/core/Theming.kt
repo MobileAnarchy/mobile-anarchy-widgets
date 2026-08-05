@@ -14,6 +14,24 @@ import androidx.annotation.ColorInt
  * attribute (a bare `android:Theme`, or a Compose-only app hosting a View) still gets a
  * sensible result instead of a crash.
  */
+/**
+ * A neutral surface colour derived from the theme's primary text colour, at low alpha.
+ *
+ * This is what widgets use for their inert parts — a joystick base, a d-pad body, a slider
+ * track. Deriving it from the text colour rather than naming a specific role means it
+ * adapts to light and dark automatically and always contrasts with whatever it sits on,
+ * without the widget having to depend on Material or guess at a colour role the host app
+ * may not define.
+ */
+@ColorInt
+public fun Context.neutralSurfaceColor(alpha: Int = DEFAULT_NEUTRAL_ALPHA): Int {
+    val textColor = themeColor(android.R.attr.textColorPrimary, DEFAULT_NEUTRAL_FALLBACK)
+    return androidx.core.graphics.ColorUtils.setAlphaComponent(textColor, alpha)
+}
+
+private const val DEFAULT_NEUTRAL_ALPHA = 38
+private const val DEFAULT_NEUTRAL_FALLBACK = 0xFF000000.toInt()
+
 @ColorInt
 public fun Context.themeColor(@AttrRes attribute: Int, @ColorInt fallback: Int): Int {
     val typedValue = TypedValue()

@@ -14,15 +14,35 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/resultCount"
+        <include
+        android:id="@+id/appBar"
+        layout="@layout/include_toolbar" />
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@color/brand_dark"
-            android:fontFamily="monospace"
-            android:padding="12dp"
-            android:textColor="#FFFFFFFF"
-            android:textSize="13sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/resultCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/filterChip"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/dock_no_filter"
+                android:visibility="gone" />
+
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/list"
@@ -30,44 +50,89 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="72dp" />
+            android:paddingStart="12dp"
+            android:paddingEnd="64dp"
+            android:paddingBottom="12dp"
+            android:scrollbars="vertical" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/positionCard"
+            style="@style/Widget.WidgetsDemo.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:padding="8dp">
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp">
 
-            <Button
-                android:id="@+id/dockStart"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/dock_dock_left" />
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <Button
-                android:id="@+id/dockTop"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/dock_dock_top" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="@string/dock_edge_label"
+                    android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
 
-            <Button
-                android:id="@+id/dockEnd"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/dock_dock_right" />
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/edgeGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
 
-            <Button
-                android:id="@+id/dockBottom"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/dock_dock_bottom" />
+                    <Button
+                        android:id="@+id/dockStart"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:textSize="13sp"
+                        android:text="@string/dock_dock_start" />
 
-        </LinearLayout>
+                    <Button
+                        android:id="@+id/dockTop"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:textSize="13sp"
+                        android:text="@string/dock_dock_top" />
+
+                    <Button
+                        android:id="@+id/dockEnd"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:textSize="13sp"
+                        android:text="@string/dock_dock_end" />
+
+                    <Button
+                        android:id="@+id/dockBottom"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:paddingStart="4dp"
+                        android:paddingEnd="4dp"
+                        android:textSize="13sp"
+                        android:text="@string/dock_dock_bottom" />
+
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 
@@ -76,47 +141,53 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        app:dock_handleBackground="@color/brand_dark"
-        app:dock_handleSize="44dp"
+        app:dock_handleBackground="?attr/colorSecondaryContainer"
+        app:dock_handleSize="48dp"
         app:dock_open="false"
         app:dock_position="end"
         app:dock_swipeToToggle="true">
 
         <LinearLayout
-            android:layout_width="260dp"
+            android:id="@+id/panelContent"
+            android:layout_width="280dp"
             android:layout_height="match_parent"
-            android:background="@color/panel_background"
+            android:background="?attr/colorSurfaceContainerHigh"
+            android:fitsSystemWindows="true"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/dock_filter_title"
-                android:textColor="#FFFFFFFF"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.Material3.TitleLarge" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:layout_marginBottom="12dp"
+                android:layout_marginBottom="16dp"
                 android:text="@string/dock_filter_hint"
-                android:textColor="#99FFFFFF"
-                android:textSize="12sp" />
+                android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
             <!-- Two widgets working together: the debounced field filters the list. -->
-            <com.mobileanarchy.widgets.edittext.ThresholdEditText
-                android:id="@+id/filterField"
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="@string/threshold_hint"
-                android:inputType="text"
-                android:singleLine="true"
-                android:textColor="#FFFFFFFF"
-                android:textColorHint="#66FFFFFF"
-                app:threshold_delay="250" />
+                app:startIconDrawable="@drawable/ic_search">
+
+                <com.mobileanarchy.widgets.edittext.ThresholdEditText
+                    android:id="@+id/filterField"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="text"
+                    android:singleLine="true"
+                    app:threshold_delay="250" />
+
+            </com.google.android.material.textfield.TextInputLayout>
 
         </LinearLayout>
 

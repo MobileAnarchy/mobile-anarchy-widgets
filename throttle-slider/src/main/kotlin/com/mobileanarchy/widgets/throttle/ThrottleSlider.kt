@@ -16,6 +16,7 @@ import androidx.dynamicanimation.animation.FloatValueHolder
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.mobileanarchy.widgets.core.dpToPx
+import com.mobileanarchy.widgets.core.neutralSurfaceColor
 import com.mobileanarchy.widgets.core.themeColor
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -180,13 +181,12 @@ public class ThrottleSlider @JvmOverloads constructor(
 
     init {
         isFocusable = true
-        trackColor = context.themeColor(
-            androidx.appcompat.R.attr.colorControlHighlight,
-            DEFAULT_TRACK_COLOR,
-        )
-        fillColor = context.themeColor(androidx.appcompat.R.attr.colorAccent, DEFAULT_FILL_COLOR)
+        // Track is inert; fill shows the value; the handle is what you grab. Fill and
+        // handle both take the primary colour, with the handle at full strength.
+        trackColor = context.neutralSurfaceColor()
+        fillColor = context.themeColor(androidx.appcompat.R.attr.colorPrimary, DEFAULT_FILL_COLOR)
         handleColor = context.themeColor(
-            androidx.appcompat.R.attr.colorControlNormal,
+            androidx.appcompat.R.attr.colorPrimary,
             DEFAULT_HANDLE_COLOR,
         )
         detentPaint.color = trackColor

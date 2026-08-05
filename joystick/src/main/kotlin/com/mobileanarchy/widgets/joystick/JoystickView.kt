@@ -18,6 +18,7 @@ import androidx.dynamicanimation.animation.FloatValueHolder
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
 import com.mobileanarchy.widgets.core.dpToPx
+import com.mobileanarchy.widgets.core.neutralSurfaceColor
 import com.mobileanarchy.widgets.core.themeColor
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -280,14 +281,12 @@ public class JoystickView @JvmOverloads constructor(
 
     init {
         isFocusable = true
-        // Pull defaults from the host's theme so an unstyled joystick still looks like it
-        // belongs in the app — and follows dark mode — without any configuration.
-        baseColor = context.themeColor(
-            androidx.appcompat.R.attr.colorControlNormal,
-            DEFAULT_BASE_COLOR,
-        )
+        // Defaults come from the host's theme so an unstyled joystick belongs in the app and
+        // follows dark mode. The base is the inert part, so it takes a neutral; the handle is
+        // the thing you move and watch, so it takes the app's primary colour.
+        baseColor = context.neutralSurfaceColor()
         handleColor = context.themeColor(
-            androidx.appcompat.R.attr.colorAccent,
+            androidx.appcompat.R.attr.colorPrimary,
             DEFAULT_HANDLE_COLOR,
         )
 

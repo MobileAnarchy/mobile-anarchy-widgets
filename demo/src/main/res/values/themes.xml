@@ -1,22 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="Theme.WidgetsDemo" parent="Theme.AppCompat.DayNight.DarkActionBar">
-        <item name="colorPrimary">@color/brand</item>
-        <item name="colorPrimaryDark">@color/brand_dark</item>
-        <item name="colorAccent">@color/accent</item>
+    <style name="Theme.WidgetsDemo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_primary</item>
+        <item name="colorOnPrimary">@color/md_on_primary</item>
+        <item name="colorPrimaryContainer">@color/md_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/md_on_primary_container</item>
+
+        <item name="colorSecondary">@color/md_secondary</item>
+        <item name="colorOnSecondary">@color/md_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/md_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/md_on_secondary_container</item>
+
+        <item name="colorTertiary">@color/md_tertiary</item>
+        <item name="colorOnTertiary">@color/md_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/md_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/md_on_tertiary_container</item>
+
+        <item name="android:colorBackground">@color/md_background</item>
+        <item name="colorOnBackground">@color/md_on_background</item>
+        <item name="colorSurface">@color/md_surface</item>
+        <item name="colorOnSurface">@color/md_on_surface</item>
+        <item name="colorSurfaceVariant">@color/md_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/md_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/md_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/md_surface_container_high</item>
+        <item name="colorOutline">@color/md_outline</item>
+        <item name="colorOutlineVariant">@color/md_outline_variant</item>
+
+        <item name="colorError">@color/md_error</item>
+        <item name="colorOnError">@color/md_on_error</item>
+
         <!--
-          targetSdk 35+ forces edge-to-edge, so without this the content draws underneath
-          the status and navigation bars. The widgets themselves are inset-agnostic — this
-          is the host app's job, which is exactly how it should be.
+          targetSdk 35+ draws edge to edge whether you ask for it or not. The system bars
+          are left transparent and each screen insets its own content, which is the modern
+          contract — the widgets themselves stay inset-agnostic.
         -->
-        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">
+            @bool/window_light_system_bars
+        </item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">
+            @bool/window_light_system_bars
+        </item>
     </style>
 
-    <!-- The video wall reads better dark, like real NVR software. -->
-    <style name="Theme.WidgetsDemo.VideoWall" parent="Theme.AppCompat.NoActionBar">
+    <!--
+      The video wall and cockpit are instrument panels, so they stay dark in both modes,
+      the way real NVR and control software does. Glare from a light chrome around live
+      video is a genuine usability problem, not a style preference.
+    -->
+    <style name="Theme.WidgetsDemo.Instrument" parent="Theme.WidgetsDemo">
         <item name="android:windowBackground">@color/wall_background</item>
-        <item name="android:fitsSystemWindows">true</item>
+        <item name="colorSurface">@color/wall_background</item>
+        <item name="colorOnSurface">@color/wall_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/wall_on_surface_variant</item>
+        <item name="colorSurfaceContainer">@color/wall_tile</item>
+        <item name="colorSurfaceContainerHigh">@color/wall_tile</item>
+        <item name="colorOutlineVariant">@color/wall_tile_border</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
+        <!--
+          Material components read their text colour from these framework attributes, not
+          from colorOnSurface. Without them the toolbar title stays dark and disappears
+          against the instrument background when the system is in light mode.
+        -->
+        <item name="android:textColorPrimary">@color/wall_on_surface</item>
+        <item name="android:textColorSecondary">@color/wall_on_surface_variant</item>
+    </style>
+
+    <!-- ===================================================================
+         Type and component styles, so screens stay consistent by default
+         rather than by everyone remembering the same six attributes.
+         =================================================================== -->
+
+    <!-- Large numeric readouts. Tabular figures stop the value jittering as digits change. -->
+    <style name="TextAppearance.WidgetsDemo.Readout" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+    </style>
+
+    <style name="TextAppearance.WidgetsDemo.ReadoutDetail" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+
+    <style name="TextAppearance.WidgetsDemo.SectionLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+
+    <style name="Widget.WidgetsDemo.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+    </style>
+
+    <style name="Widget.WidgetsDemo.Card.Outlined" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
     </style>
 
 </resources>

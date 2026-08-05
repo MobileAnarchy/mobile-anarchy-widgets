@@ -3,6 +3,32 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.1] — 2026-08-05
+
+### Changed
+
+- **Widget default colours now use the right roles.** Inert parts (joystick base, d-pad
+  body, throttle track) derive a neutral from the theme's `textColorPrimary` at low alpha,
+  and moving parts take `colorPrimary`. 2.1.0 mapped the base to `colorControlNormal` and
+  the handle to `colorAccent`, which under a Material 3 theme produced a dark slate base and
+  a muddy brown handle. New `Context.neutralSurfaceColor()` helper in `core`.
+- **`DpadView` arms are rounded**, and the pressed highlight is clipped to the pad body so
+  it matches the shape exactly instead of approximating it.
+
+### Demo app
+
+Rebuilt on Material 3, which is worth calling out because the demo *is* the shop window:
+
+- Material 3 theme with a tonal palette seeded from the brand colour, in light and dark.
+- A `MaterialToolbar` with a working back arrow on every screen — previously the only way
+  back was the system gesture.
+- Card-based launcher with per-widget icons and a collapsing large title.
+- Switches and segmented buttons in place of buttons labelled with their own state, an
+  outlined text field for the debounce demo, and a Material slider for the delay.
+- Consistent reading order on every screen: value, then widget, then options.
+- Instrument screens (video wall, cockpit) stay dark in both modes, as NVR software does.
+- Proper edge-to-edge insets rather than content sliding under the system bars.
+
 ## [2.1.0] — 2026-08-05
 
 ### Added

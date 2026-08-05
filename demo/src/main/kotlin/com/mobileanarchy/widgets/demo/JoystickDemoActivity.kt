@@ -9,7 +9,7 @@ import com.mobileanarchy.widgets.joystick.JoystickView
  * Single joystick with a live readout.
  *
  * The stick itself is configured entirely in `activity_joystick.xml`; this class only
- * listens for movement and toggles a few options so you can feel the difference.
+ * listens for movement and flips a few options so you can feel the difference.
  */
 class JoystickDemoActivity : AppCompatActivity() {
 
@@ -19,6 +19,10 @@ class JoystickDemoActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         binding = ActivityJoystickBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        binding.appBar.toolbar.setTitle(R.string.demo_joystick)
+        binding.appBar.toolbar.setNavigationOnClickListener { finish() }
+        binding.scroller.padForBottomSystemBars()
 
         // The whole integration is this one listener. `x` and `y` arrive already scaled
         // to app:joystick_movementRange (100 in the layout), so they are ready to send
@@ -38,33 +42,30 @@ class JoystickDemoActivity : AppCompatActivity() {
             }
         }
 
-        binding.toggleConstraint.setOnClickListener {
-            val circle = binding.joystick.movementConstraint == JoystickView.MovementConstraint.CIRCLE
+        binding.constraintSwitch.setOnCheckedChangeListener { button, isCircle ->
             binding.joystick.movementConstraint =
-                if (circle) JoystickView.MovementConstraint.BOX
-                else JoystickView.MovementConstraint.CIRCLE
-            binding.toggleConstraint.setText(
-                if (circle) R.string.joystick_constraint_box else R.string.joystick_constraint_circle,
+                if (isCircle) JoystickView.MovementConstraint.CIRCLE
+                else JoystickView.MovementConstraint.BOX
+            button.setText(
+                if (isCircle) R.string.joystick_constraint_circle
+                else R.string.joystick_constraint_box,
             )
         }
 
-        binding.toggleCoordinates.setOnClickListener {
-            val cartesian =
-                binding.joystick.coordinateSystem == JoystickView.CoordinateSystem.CARTESIAN
+        binding.coordinatesSwitch.setOnCheckedChangeListener { button, isDifferential ->
             binding.joystick.coordinateSystem =
-                if (cartesian) JoystickView.CoordinateSystem.DIFFERENTIAL
+                if (isDifferential) JoystickView.CoordinateSystem.DIFFERENTIAL
                 else JoystickView.CoordinateSystem.CARTESIAN
-            binding.toggleCoordinates.setText(
-                if (cartesian) R.string.joystick_coords_differential
+            button.setText(
+                if (isDifferential) R.string.joystick_coords_differential
                 else R.string.joystick_coords_cartesian,
             )
         }
 
-        binding.toggleRecenter.setOnClickListener {
-            val enabled = !binding.joystick.autoRecenter
+        binding.recenterSwitch.setOnCheckedChangeListener { button, enabled ->
             binding.joystick.autoRecenter = enabled
             if (!enabled) binding.joystick.resetPosition()
-            binding.toggleRecenter.setText(
+            button.setText(
                 if (enabled) R.string.joystick_recenter_on else R.string.joystick_recenter_off,
             )
         }

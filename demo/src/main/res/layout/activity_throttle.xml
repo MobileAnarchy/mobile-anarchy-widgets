@@ -3,46 +3,126 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/value"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="monospace"
-        android:textSize="30sp"
-        android:textStyle="bold" />
+    <include
+        android:id="@+id/appBar"
+        layout="@layout/include_toolbar" />
 
-    <com.mobileanarchy.widgets.throttle.ThrottleSlider
-        android:id="@+id/throttle"
-        android:layout_width="96dp"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:layout_weight="1"
-        app:throttle_bipolar="true"
-        app:throttle_fillColor="@color/joystick_handle"
-        app:throttle_handleColor="@color/joystick_base"
-        app:throttle_orientation="vertical" />
-
-    <Button
-        android:id="@+id/toggleBipolar"
+    <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/throttle_bipolar_on" />
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="20dp">
 
-    <Button
-        android:id="@+id/toggleDetents"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/throttle_detents_off" />
+        <!-- Same reading order as the other screens: value first, widget second, options
+             last. Consistency across demos matters more than optimising each in isolation. -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.WidgetsDemo.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-    <Button
-        android:id="@+id/toggleSpring"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/throttle_spring_off" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/section_output"
+                    android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+                <TextView
+                    android:id="@+id/value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.WidgetsDemo.Readout" />
+
+                <TextView
+                    android:id="@+id/range"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.WidgetsDemo.ReadoutDetail" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- The slider takes all the leftover height: length is the dimension a throttle
+             actually uses, and it is centred so the screen stays balanced. -->
+        <com.mobileanarchy.widgets.throttle.ThrottleSlider
+            android:id="@+id/throttle"
+            android:layout_width="104dp"
+            android:layout_height="0dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="24dp"
+            android:layout_weight="1"
+            app:throttle_bipolar="true"
+            app:throttle_orientation="vertical" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:text="@string/section_options"
+            android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.WidgetsDemo.Card.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp">
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/bipolarSwitch"
+                    style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:minHeight="56dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/throttle_bipolar_on" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/detentSwitch"
+                    style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/throttle_detents_off" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/springSwitch"
+                    style="@style/Widget.Material3.CompoundButton.MaterialSwitch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="56dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/throttle_spring_off" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
 
 </LinearLayout>

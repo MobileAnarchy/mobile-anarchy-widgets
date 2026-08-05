@@ -1,83 +1,102 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Five widgets in one screen, which is the point of this demo: they are independent
-  Views with no shared framework, so composing them is ordinary layout work.
-
-    - DualJoystickView is replaced here by a single stick plus a throttle, the layout
-      an RC transmitter actually uses.
-    - DpadView gives discrete step commands.
-    - DockPanel holds telemetry without covering the controls.
-    - TilesLayout shows the rover's cameras.
+  Five widgets in one screen. Grouped the way a control station is: what you look at on top,
+  what you touch along the bottom, reference data tucked in a panel you pull out when you
+  want it. The controls sit inside one surface so they read as a single console rather than
+  three widgets that happen to share a row.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/wall_background">
+    android:layout_height="match_parent">
 
     <LinearLayout
+        android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="12dp">
+        android:orientation="vertical">
+
+        <include
+        android:id="@+id/appBar"
+        layout="@layout/include_toolbar" />
 
         <com.mobileanarchy.widgets.tileslayout.TilesLayout
             android:id="@+id/cameras"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
             app:tiles_preset="sideBySide"
-            app:tiles_spacing="6dp" />
+            app:tiles_spacing="8dp" />
 
         <TextView
             android:id="@+id/hint"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:alpha="0.6"
+            android:paddingStart="20dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="8dp"
             android:text="@string/cockpit_hint"
-            android:textColor="#FFFFFFFF"
-            android:textSize="11sp" />
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="@color/wall_on_surface_variant" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/wall_tile"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/wall_tile_border"
+            app:strokeWidth="1dp">
 
-            <com.mobileanarchy.widgets.joystick.JoystickView
-                android:id="@+id/steering"
-                android:layout_width="150dp"
-                android:layout_height="150dp"
-                app:joystick_baseColor="@color/wall_tile"
-                app:joystick_borderColor="@color/wall_tile_border"
-                app:joystick_borderWidth="2dp"
-                app:joystick_handleColor="@color/joystick_handle"
-                app:joystick_movementRange="100" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
 
-            <com.mobileanarchy.widgets.dpad.DpadView
-                android:id="@+id/steps"
-                android:layout_width="0dp"
-                android:layout_height="120dp"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="12dp"
-                android:layout_weight="1"
-                app:dpad_mode="fourWay"
-                app:dpad_padColor="@color/wall_tile"
-                app:dpad_pressedColor="@color/wall_live"
-                app:dpad_repeatInterval="120" />
+                <com.mobileanarchy.widgets.joystick.JoystickView
+                    android:id="@+id/steering"
+                    android:layout_width="132dp"
+                    android:layout_height="132dp"
+                    app:joystick_baseColor="@color/wall_control"
+                    app:joystick_borderColor="@color/wall_tile_border"
+                    app:joystick_borderWidth="2dp"
+                    app:joystick_handleColor="@color/md_primary"
+                    app:joystick_movementRange="100" />
 
-            <com.mobileanarchy.widgets.throttle.ThrottleSlider
-                android:id="@+id/throttle"
-                android:layout_width="64dp"
-                android:layout_height="150dp"
-                app:throttle_bipolar="true"
-                app:throttle_fillColor="@color/wall_live"
-                app:throttle_handleColor="@color/joystick_handle"
-                app:throttle_returnToZero="true" />
+                <com.mobileanarchy.widgets.dpad.DpadView
+                    android:id="@+id/steps"
+                    android:layout_width="0dp"
+                    android:layout_height="112dp"
+                    android:layout_marginStart="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    app:dpad_mode="fourWay"
+                    app:dpad_padColor="@color/wall_control"
+                    app:dpad_pressedColor="@color/wall_live"
+                    app:dpad_repeatInterval="120" />
 
-        </LinearLayout>
+                <com.mobileanarchy.widgets.throttle.ThrottleSlider
+                    android:id="@+id/throttle"
+                    android:layout_width="56dp"
+                    android:layout_height="132dp"
+                    app:throttle_bipolar="true"
+                    app:throttle_fillColor="@color/wall_live"
+                    app:throttle_handleColor="@color/md_primary"
+                    app:throttle_returnToZero="true"
+                    app:throttle_trackColor="@color/wall_control" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 
@@ -86,23 +105,26 @@
         android:layout_width="wrap_content"
         android:layout_height="match_parent"
         android:layout_gravity="end"
-        app:dock_handleBackground="@color/brand_dark"
+        app:dock_handleBackground="@color/wall_tile"
+        app:dock_handleSize="48dp"
         app:dock_open="false"
         app:dock_position="end">
 
         <LinearLayout
-            android:layout_width="200dp"
+            android:id="@+id/telemetryPanelContent"
+            android:layout_width="220dp"
             android:layout_height="match_parent"
-            android:background="@color/panel_background"
+            android:background="@color/wall_tile"
+            android:fitsSystemWindows="true"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/cockpit_panel_title"
-                android:textColor="#FFFFFFFF"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.WidgetsDemo.SectionLabel"
+                android:textColor="@color/wall_on_surface_variant" />
 
             <TextView
                 android:id="@+id/telemetry"
@@ -110,14 +132,21 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:fontFamily="monospace"
-                android:textColor="#CCFFFFFF"
+                android:lineSpacingExtra="4dp"
+                android:textColor="@color/wall_on_surface"
                 android:textSize="13sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@color/wall_tile_border" />
 
             <TextView
                 android:id="@+id/stepLog"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
                 android:fontFamily="monospace"
                 android:textColor="@color/wall_live"
                 android:textSize="12sp" />

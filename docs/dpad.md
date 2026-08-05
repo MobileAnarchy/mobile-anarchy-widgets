@@ -4,7 +4,7 @@ An on-screen directional pad. Discrete input, where
 [`JoystickView`](joystick.md) is analog.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:dpad:2.1.0")
+implementation("com.mobileanarchy.widgets:dpad:2.1.1")
 ```
 
 <p align="center">

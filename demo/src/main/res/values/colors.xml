@@ -1,17 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  A Material 3 tonal palette seeded from the library's brand orange (#FF6B35).
+  Role names follow the M3 spec so the theme reads the way the documentation does.
+  The dark equivalents live in values-night/colors.xml under the same names.
+-->
 <resources>
-    <color name="brand">#FF2E3B4E</color>
-    <color name="brand_dark">#FF1B2430</color>
-    <color name="accent">#FFFF6B35</color>
 
-    <color name="joystick_base">#FF2E3B4E</color>
-    <color name="joystick_handle">#FFFF6B35</color>
-    <color name="joystick_border">#FF55657D</color>
+    <!-- Primary: the brand orange, darkened to meet contrast on light surfaces. -->
+    <color name="md_primary">#B23A12</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDBCF</color>
+    <color name="md_on_primary_container">#3A0B00</color>
 
-    <color name="wall_background">#FF0E0E10</color>
-    <color name="wall_tile">#FF1C1C21</color>
-    <color name="wall_tile_border">#FF33333C</color>
-    <color name="wall_live">#FF4CD964</color>
+    <!-- Secondary: a desaturated companion for supporting UI. -->
+    <color name="md_secondary">#77574B</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#FBE2D6</color>
+    <color name="md_on_secondary_container">#2C160D</color>
 
-    <color name="panel_background">#FF223047</color>
+    <!-- Tertiary: the cool counterweight, used for "live" and status accents. -->
+    <color name="md_tertiary">#3F6837</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#C0EFB1</color>
+    <color name="md_on_tertiary_container">#002200</color>
+
+    <color name="md_background">#FDFBFA</color>
+    <color name="md_on_background">#221A17</color>
+    <color name="md_surface">#FDFBFA</color>
+    <color name="md_on_surface">#221A17</color>
+    <color name="md_surface_variant">#EFE9E6</color>
+    <color name="md_on_surface_variant">#514742</color>
+    <color name="md_surface_container">#F4F0ED</color>
+    <color name="md_surface_container_high">#EEE9E5</color>
+    <color name="md_outline">#847972</color>
+    <color name="md_outline_variant">#D6CDC8</color>
+
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+
+    <!--
+      Widget-specific accents. These deliberately do not track the theme: a video wall
+      reads as a video wall in either mode, the way real NVR software does.
+    -->
+    <color name="wall_background">#0E0E10</color>
+    <color name="wall_tile">#1C1C21</color>
+    <color name="wall_tile_border">#33333C</color>
+    <!-- Inert control bodies: light enough to see against a tile, dark enough to recede. -->
+    <color name="wall_control">#2A2A33</color>
+    <color name="wall_live">#4CD964</color>
+    <color name="wall_on_surface">#ECECF0</color>
+    <color name="wall_on_surface_variant">#9A9AA6</color>
+
 </resources>

@@ -38,7 +38,7 @@ aligned, then depend only on the widgets you want:
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mobileanarchy.widgets:bom:2.1.0"))
+    implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
 
     implementation("com.mobileanarchy.widgets:joystick")
     implementation("com.mobileanarchy.widgets:tiles-layout")
@@ -52,7 +52,7 @@ dependencies {
 Or pin a single widget directly, without the BOM:
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:joystick:2.1.0")
+implementation("com.mobileanarchy.widgets:joystick:2.1.1")
 ```
 
 **Requirements:** minSdk 21, compileSdk 36, Java 17. AndroidX only.
@@ -76,9 +76,24 @@ implementation("com.mobileanarchy.widgets:joystick:2.1.0")
   </tr>
 </table>
 
+## Light and dark, without configuration
+
+Widgets take their default colours from the host theme: the inert parts (a joystick base, a
+d-pad body, a slider track) derive a neutral from the theme's text colour, and the moving
+parts take `colorPrimary`. Drop one into an app and it looks like it belongs there, in
+either mode, before you set a single attribute.
+
+<p align="center">
+  <img src="docs/images/joystick.png" alt="JoystickView in a light theme" width="260">
+  &nbsp;&nbsp;
+  <img src="docs/images/joystick-dark.png" alt="The same screen in a dark theme" width="260">
+</p>
+
+Every colour is still overridable — see each widget's attribute table.
+
 ## Try it
 
-The `demo` module is a working app with one screen per widget:
+The `demo` module is a working app with one screen per widget, built on Material 3:
 
 ```bash
 ./gradlew :demo:installDebug
