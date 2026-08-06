@@ -1,11 +1,11 @@
 plugins {
     id("java-platform")
-    id("maven-publish")
+    alias(libs.plugins.maven.publish)
 }
 
 // A BOM lets consumers align every widget artifact on one version:
 //
-//   implementation(platform("com.mobileanarchy.widgets:bom:2.0.0"))
+//   implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
 //   implementation("com.mobileanarchy.widgets:joystick")
 //   implementation("com.mobileanarchy.widgets:tiles-layout")
 dependencies {
@@ -20,37 +20,44 @@ dependencies {
     }
 }
 
-publishing {
-    publications {
-        register<MavenPublication>("bom") {
-            from(components["javaPlatform"])
+fun pomProperty(name: String): String =
+    checkNotNull(project.findProperty(name)?.toString()) { "Missing '$name'" }
 
-            groupId = project.property("GROUP") as String
-            artifactId = "bom"
-            version = project.property("VERSION_NAME") as String
+mavenPublishing {
+    configure(com.vanniktech.maven.publish.JavaPlatform())
+    publishToMavenCentral()
 
-            pom {
-                name.set("Mobile Anarchy Widgets - BOM")
-                description.set("Bill of materials aligning the versions of every Mobile Anarchy Widgets artifact.")
-                url.set(project.property("POM_URL") as String)
-                licenses {
-                    license {
-                        name.set(project.property("POM_LICENSE_NAME") as String)
-                        url.set(project.property("POM_LICENSE_URL") as String)
-                    }
-                }
-                developers {
-                    developer {
-                        id.set(project.property("POM_DEVELOPER_ID") as String)
-                        name.set(project.property("POM_DEVELOPER_NAME") as String)
-                    }
-                }
-                scm {
-                    url.set(project.property("POM_SCM_URL") as String)
-                    connection.set(project.property("POM_SCM_CONNECTION") as String)
-                    developerConnection.set(project.property("POM_SCM_DEV_CONNECTION") as String)
-                }
+    pom {
+        name.set("MobileAnarchy Widgets - BOM")
+        description.set(
+            "Bill of materials aligning the versions of every MobileAnarchy Widgets artifact.",
+        )
+        url.set(pomProperty("POM_URL"))
+
+        licenses {
+            license {
+                name.set(pomProperty("POM_LICENSE_NAME"))
+                url.set(pomProperty("POM_LICENSE_URL"))
             }
         }
+        developers {
+            developer {
+                id.set(pomProperty("POM_DEVELOPER_ID"))
+                name.set(pomProperty("POM_DEVELOPER_NAME"))
+            }
+        }
+        scm {
+            url.set(pomProperty("POM_SCM_URL"))
+            connection.set(pomProperty("POM_SCM_CONNECTION"))
+            developerConnection.set(pomProperty("POM_SCM_DEV_CONNECTION"))
+        }
+    }
+
+    // Matches the library modules: sign only when a key is configured, so a local
+    // publishToMavenLocal still works for anyone without the release credentials.
+    if (providers.gradleProperty("signingInMemoryKey").isPresent ||
+        providers.gradleProperty("signing.keyId").isPresent
+    ) {
+        signAllPublications()
     }
 }

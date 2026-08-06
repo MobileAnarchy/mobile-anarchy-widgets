@@ -1,4 +1,4 @@
-# Mobile Anarchy Widgets
+# MobileAnarchy Widgets
 
 Open source widgets for Android — originally published on Google Code in 2010, rebuilt for
 modern Android in 2026.

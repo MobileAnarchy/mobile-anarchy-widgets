@@ -69,6 +69,42 @@ explaining the integration rather than the Android basics.
 
 That runs lint and the full test suite.
 
+## Releasing
+
+Releases are driven by the version number, not by tags. To publish:
+
+1. Bump `VERSION_NAME` in the root `gradle.properties`.
+2. Add a `## [x.y.z]` section to `CHANGELOG.md` — it becomes the GitHub release notes.
+3. Open a PR, get it green, merge to `main`.
+
+The `Release` workflow then checks whether that version is already on Maven Central. If it
+is, the run is a no-op; if it isn't, it builds, runs lint and the tests, publishes every
+artifact, tags `vx.y.z`, and cuts a GitHub release.
+
+**Maven Central releases are immutable.** A published version can never be replaced or
+withdrawn, which is why the workflow refuses to republish and why it runs the full build
+before uploading anything. Sanity-check locally first:
+
+```bash
+./gradlew publishToMavenLocal
+```
+
+That produces unsigned artifacts in `~/.m2` — signing is skipped when no key is configured,
+so this works for anyone, not just the release owner.
+
+### Release credentials
+
+Four repository secrets drive the workflow. They are configured once and rarely touched:
+
+| Secret | Where it comes from |
+|---|---|
+| `MAVEN_CENTRAL_USERNAME` | Central Portal → Generate User Token |
+| `MAVEN_CENTRAL_PASSWORD` | the other half of that token |
+| `GPG_SIGNING_KEY` | `gpg --export-secret-keys --armor <KEY_ID>` |
+| `GPG_PASSPHRASE` | the passphrase for that key |
+
+The `maven-central` environment can require a manual approval before any publish step runs.
+
 ## Scope
 
 The bar for a new widget is that the framework does not already do it well. Two 1.x modules

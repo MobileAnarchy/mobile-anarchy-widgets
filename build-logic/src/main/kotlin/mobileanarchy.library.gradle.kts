@@ -12,8 +12,8 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 plugins {
     // AGP 9 has built-in Kotlin support, so there is no separate kotlin-android plugin.
     id("com.android.library")
-    id("maven-publish")
     id("org.jetbrains.dokka")
+    id("com.vanniktech.maven.publish")
 }
 
 extensions.configure<LibraryExtension> {
@@ -31,14 +31,6 @@ extensions.configure<LibraryExtension> {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
-    }
-
-    // Sources so IDE navigation works for consumers. The javadoc jar is assembled from
-    // Dokka output below — Maven Central rejects a publication without one.
-    publishing {
-        singleVariant("release") {
-            withSourcesJar()
-        }
     }
 
     testOptions {
@@ -121,59 +113,55 @@ extensions.configure<org.jetbrains.dokka.gradle.DokkaExtension> {
     }
 }
 
-// Dokka renders the KDoc; the result is packaged with the `javadoc` classifier. Maven
-// Central requires a javadoc-classified artifact but does not care what is inside it, and
-// Dokka's HTML is far more readable than generated Javadoc for Kotlin sources.
-val javadocJar by tasks.registering(Jar::class) {
-    group = "documentation"
-    description = "Packages the Dokka HTML documentation as the javadoc artifact."
-    archiveClassifier.set("javadoc")
-    from(tasks.named("dokkaGeneratePublicationHtml"))
-}
-
-// Note: these are read with `findProperty` rather than `providers.gradleProperty` on
-// purpose. The latter only sees the root and home gradle.properties, while the POM
-// coordinates live in each module's own gradle.properties.
 fun pomProperty(name: String): String =
     checkNotNull(project.findProperty(name)?.toString()) {
         "Missing '$name'. Add it to ${project.path}'s gradle.properties."
     }
 
-afterEvaluate {
-    extensions.configure<PublishingExtension> {
-        publications {
-            register<MavenPublication>("release") {
-                from(components["release"])
-                artifact(javadocJar)
+/**
+ * Publishing to Maven Central.
+ *
+ * The plugin builds the sources jar, builds the javadoc jar from Dokka's output, signs
+ * every artifact, and uploads a bundle to the Central Portal — all of which Central
+ * requires and none of which is interesting enough to hand-roll.
+ *
+ * Note: these POM values are read with `findProperty` rather than `providers.gradleProperty`
+ * because the coordinates live in each module's own gradle.properties, which the latter
+ * cannot see.
+ */
+mavenPublishing {
+    publishToMavenCentral()
 
-                groupId = pomProperty("GROUP")
-                artifactId = pomProperty("POM_ARTIFACT_ID")
-                version = pomProperty("VERSION_NAME")
+    pom {
+        name.set(pomProperty("POM_NAME"))
+        description.set(pomProperty("POM_DESCRIPTION"))
+        url.set(pomProperty("POM_URL"))
 
-                pom {
-                    name.set(pomProperty("POM_NAME"))
-                    description.set(pomProperty("POM_DESCRIPTION"))
-                    url.set(pomProperty("POM_URL"))
-
-                    licenses {
-                        license {
-                            name.set(pomProperty("POM_LICENSE_NAME"))
-                            url.set(pomProperty("POM_LICENSE_URL"))
-                        }
-                    }
-                    developers {
-                        developer {
-                            id.set(pomProperty("POM_DEVELOPER_ID"))
-                            name.set(pomProperty("POM_DEVELOPER_NAME"))
-                        }
-                    }
-                    scm {
-                        url.set(pomProperty("POM_SCM_URL"))
-                        connection.set(pomProperty("POM_SCM_CONNECTION"))
-                        developerConnection.set(pomProperty("POM_SCM_DEV_CONNECTION"))
-                    }
-                }
+        licenses {
+            license {
+                name.set(pomProperty("POM_LICENSE_NAME"))
+                url.set(pomProperty("POM_LICENSE_URL"))
             }
         }
+        developers {
+            developer {
+                id.set(pomProperty("POM_DEVELOPER_ID"))
+                name.set(pomProperty("POM_DEVELOPER_NAME"))
+            }
+        }
+        scm {
+            url.set(pomProperty("POM_SCM_URL"))
+            connection.set(pomProperty("POM_SCM_CONNECTION"))
+            developerConnection.set(pomProperty("POM_SCM_DEV_CONNECTION"))
+        }
+    }
+
+    // Only sign when a key is actually configured. Without this guard a plain
+    // `publishToMavenLocal` on a developer machine fails for want of a signing key,
+    // which would make the local sanity check impossible for anyone but the release owner.
+    if (providers.gradleProperty("signingInMemoryKey").isPresent ||
+        providers.gradleProperty("signing.keyId").isPresent
+    ) {
+        signAllPublications()
     }
 }

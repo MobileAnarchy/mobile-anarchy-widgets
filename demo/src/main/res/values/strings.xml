@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mobile Anarchy Widgets</string>
+    <string name="app_name">MobileAnarchy Widgets</string>
 
     <string name="demo_joystick">Joystick</string>
     <string name="demo_joystick_summary">A single stick with live coordinate readout</string>

@@ -1,0 +1,106 @@
+name: Release
+
+# Publishing is driven by VERSION_NAME in gradle.properties, not by tags: bump the version
+# in a PR, merge it, and this publishes. Merges that do not change the version are no-ops,
+# because the guard below checks whether that version is already on Maven Central.
+#
+# That guard matters. Central releases are immutable — a version can never be replaced or
+# withdrawn — so a workflow that blindly published on every merge would either fail on the
+# second merge or burn a version number on a commit nobody meant to release.
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Is this version unpublished?
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: version
+        run: |
+          VERSION=$(grep '^VERSION_NAME=' gradle.properties | cut -d= -f2)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+          POM="https://repo1.maven.org/maven2/com/mobileanarchy/widgets/joystick/$VERSION/joystick-$VERSION.pom"
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "$POM")
+
+          if [ "$STATUS" = "200" ]; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Nothing to release::$VERSION is already on Maven Central."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Releasing::$VERSION is not on Maven Central yet."
+          fi
+
+  publish:
+    name: Publish ${{ needs.check.outputs.version }}
+    needs: check
+    if: needs.check.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    # Optional manual gate. Configure required reviewers on this environment to make every
+    # release need an approval click; delete the line to publish unattended.
+    environment: maven-central
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # JDK 23 first so the toolchain can find it, then 17 as the build JDK.
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 23
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # Never publish something that has not passed lint and the test suite.
+      - name: Build, lint and test
+        run: ./gradlew build --stacktrace
+
+      - name: Publish to Maven Central
+        run: ./gradlew publishAndReleaseToMavenCentral --no-configuration-cache --stacktrace
+        env:
+          ORG_GRADLE_PROJECT_mavenCentralUsername: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          ORG_GRADLE_PROJECT_signingInMemoryKey: ${{ secrets.GPG_SIGNING_KEY }}
+          ORG_GRADLE_PROJECT_signingInMemoryKeyPassword: ${{ secrets.GPG_PASSPHRASE }}
+
+      - name: Tag the release
+        run: |
+          VERSION="${{ needs.check.outputs.version }}"
+          git tag "v$VERSION"
+          git push origin "v$VERSION"
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ needs.check.outputs.version }}"
+          # Pull this version's section out of the changelog for the release notes.
+          awk -v v="$VERSION" '
+            $0 ~ "^## \\[" v "\\]" { found = 1; next }
+            found && /^## \[/       { exit }
+            found                   { print }
+          ' CHANGELOG.md > notes.md
+
+          if [ ! -s notes.md ]; then
+            echo "Released from ${{ github.sha }}." > notes.md
+          fi
+
+          gh release create "v$VERSION" --title "v$VERSION" --notes-file notes.md
