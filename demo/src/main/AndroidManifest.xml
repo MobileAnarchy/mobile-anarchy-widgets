@@ -43,6 +43,11 @@
             android:theme="@style/Theme.WidgetsDemo.Instrument" />
 
         <activity
+            android:name=".ActuationDemoActivity"
+            android:label="@string/demo_actuate"
+            android:screenOrientation="portrait" />
+
+        <activity
             android:name=".DockPanelDemoActivity"
             android:label="@string/demo_dock_panel" />
 

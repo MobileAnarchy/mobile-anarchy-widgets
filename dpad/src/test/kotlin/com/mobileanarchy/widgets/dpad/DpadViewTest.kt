@@ -1,13 +1,16 @@
 package com.mobileanarchy.widgets.dpad
 
+import android.os.Looper
 import android.view.MotionEvent
 import android.view.View.MeasureSpec
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
+import java.util.concurrent.TimeUnit
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 /**
@@ -165,6 +168,82 @@ class DpadViewTest {
         }
 
         assertThat(callbacks).isEqualTo(1)
+    }
+
+    // =========================================================================
+    // Programmatic actuation
+    // =========================================================================
+
+    @Test
+    fun `actuate presses a direction and notifies the listener by default`() {
+        val seen = mutableListOf<DpadView.Direction>()
+        dpad.doOnDirectionChanged { seen += it }
+
+        dpad.actuate(DpadView.Direction.UP)
+
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.UP)
+        assertThat(seen).containsExactly(DpadView.Direction.UP)
+    }
+
+    @Test
+    fun `actuate can change direction silently`() {
+        var calls = 0
+        dpad.doOnDirectionChanged { calls++ }
+
+        dpad.actuate(DpadView.Direction.RIGHT, notifyListener = false)
+
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.RIGHT)
+        assertThat(calls).isEqualTo(0)
+    }
+
+    @Test
+    fun `a silent actuate does not schedule auto-repeat`() {
+        dpad.repeatIntervalMs = 50
+        dpad.repeatDelayMs = 10
+        var calls = 0
+        dpad.doOnDirectionChanged { calls++ }
+
+        dpad.actuate(DpadView.Direction.UP, notifyListener = false)
+        shadowOf(Looper.getMainLooper()).idleFor(1, TimeUnit.SECONDS)
+
+        assertThat(calls).isEqualTo(0)
+    }
+
+    @Test
+    fun `release returns the pad to NONE`() {
+        dpad.actuate(DpadView.Direction.LEFT)
+
+        dpad.release()
+
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.NONE)
+    }
+
+    @Test
+    fun `actuate is ignored while a real touch is in progress`() {
+        dpad.dispatchTouchEvent(motionEvent(MotionEvent.ACTION_DOWN, center + OFFSET, center))
+        dpad.actuate(DpadView.Direction.LEFT)
+
+        // The touch's direction wins; the actuate() call had no effect.
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.RIGHT)
+    }
+
+    @Test
+    fun `a real touch takes over immediately from a programmatic direction`() {
+        dpad.actuate(DpadView.Direction.LEFT)
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.LEFT)
+
+        dpad.dispatchTouchEvent(motionEvent(MotionEvent.ACTION_DOWN, center + OFFSET, center))
+
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.RIGHT)
+    }
+
+    @Test
+    fun `release is ignored while a real touch is in progress`() {
+        dpad.dispatchTouchEvent(motionEvent(MotionEvent.ACTION_DOWN, center + OFFSET, center))
+
+        dpad.release()
+
+        assertThat(dpad.direction).isEqualTo(DpadView.Direction.RIGHT)
     }
 
     @Test

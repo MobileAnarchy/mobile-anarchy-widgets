@@ -100,6 +100,32 @@ extra configuration.
 reports `NONE`. It stops a thumb resting dead centre from picking an arbitrary direction as
 it wobbles. Set it to `0` for a pad that always commits to something.
 
+## Driving it from code
+
+`actuate()` presses a direction the same way a touch would, and `release()` lets go —
+useful for demos, tutorials, replaying a recorded input, or exercising a control loop from a
+test, all without a real finger on the glass:
+
+```kotlin
+dpad.actuate(DpadView.Direction.UP)   // presses UP, exactly like a real touch
+dpad.release()                        // back to Direction.NONE
+```
+
+`actuate(direction, notifyListener = true)` behaves exactly like a real press when
+`notifyListener` is `true` (the default): `onDirectionChangedListener` fires, a haptic tick
+plays if `hapticFeedback` is set, and auto-repeat starts if `repeatInterval` is set. Pass
+`false` to change the pressed direction silently — no listener call, haptic, or repeat.
+`release(notifyListener)` is shorthand for `actuate(Direction.NONE, notifyListener)`.
+
+**Real touch always wins.** Both calls are ignored while a real finger is on the pad, so
+code can never fight the user for it. The reverse also holds: touching the pad while it sits
+in a programmatically pressed direction takes over immediately, exactly as any other touch
+would.
+
+Unlike a real press, a programmatically pressed direction does not need to survive a
+configuration change any more than a real press would — Android drops the touch on rotation
+too, so `direction` resets to `NONE` either way.
+
 ## Hardware controllers
 
 `DpadView` also handles `KEYCODE_DPAD_*`, so a physical gamepad or arrow keys drive the same

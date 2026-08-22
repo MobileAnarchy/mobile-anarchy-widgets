@@ -140,6 +140,152 @@ class JoystickViewTest {
         assertThat(joystick.distance).isEqualTo(0f)
     }
 
+    // =========================================================================
+    // Programmatic actuation
+    // =========================================================================
+
+    @Test
+    fun `actuate moves the handle using the normalized convention`() {
+        joystick.actuate(1f, 0f)
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+        assertThat(joystick.normalizedY).isWithin(TOLERANCE).of(0f)
+    }
+
+    @Test
+    fun `actuate positions the handle using the same physical direction as a touch`() {
+        // "Up" is a smaller screen Y, so a real touch there and actuate(0, 1) — normalized
+        // "up" per invertYAxis's default — must land on the same physical spot.
+        touchAt(center, center - maxOffset)
+        val fromTouch = joystick.normalizedY
+
+        joystick.actuate(0f, 1f)
+
+        assertThat(joystick.normalizedY).isWithin(TOLERANCE).of(fromTouch)
+    }
+
+    @Test
+    fun `actuate clamps out-of-range values`() {
+        joystick.movementConstraint = JoystickView.MovementConstraint.BOX
+        joystick.actuate(5f, -5f)
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+        assertThat(joystick.normalizedY).isWithin(TOLERANCE).of(-1f)
+    }
+
+    @Test
+    fun `actuate respects the circle constraint like a touch would`() {
+        joystick.movementConstraint = JoystickView.MovementConstraint.CIRCLE
+        joystick.actuate(1f, 1f)
+        assertThat(joystick.distance).isWithin(TOLERANCE).of(1f)
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(HALF_ROOT_TWO)
+    }
+
+    @Test
+    fun `actuate notifies the listener by default`() {
+        var reportedX = 0
+        joystick.doOnMoved { x, _ -> reportedX = x }
+        joystick.movementRange = 100f
+
+        joystick.actuate(1f, 0f)
+
+        assertThat(reportedX).isEqualTo(100)
+    }
+
+    @Test
+    fun `actuate can move the handle silently`() {
+        var calls = 0
+        joystick.doOnMoved { _, _ -> calls++ }
+
+        joystick.actuate(1f, 0f, notifyListener = false)
+
+        assertThat(calls).isEqualTo(0)
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+    }
+
+    @Test
+    fun `actuate is ignored while a real touch is in progress`() {
+        touchAt(center + maxOffset, center)
+        joystick.actuate(-1f, 0f)
+
+        // The touch position wins; the actuate() call had no effect.
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+    }
+
+    @Test
+    fun `a real touch takes over immediately from a programmatic position`() {
+        joystick.actuate(-1f, 0f)
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(-1f)
+
+        touchAt(center + maxOffset, center)
+
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+    }
+
+    @Test
+    fun `release fires onReleased and starts a spring back to centre when autoRecenter is set`() {
+        joystick.autoRecenter = true
+        var released = false
+        joystick.listener = object : JoystickView.JoystickListener {
+            override fun onReleased() {
+                released = true
+            }
+        }
+        joystick.actuate(1f, 0f)
+
+        joystick.release()
+
+        assertThat(released).isTrue()
+        // Unlike resetPosition(), release() animates back rather than snapping instantly,
+        // so immediately after the call the handle has not yet reached centre.
+        assertThat(joystick.distance).isGreaterThan(0f)
+    }
+
+    @Test
+    fun `release honours autoRecenter false by leaving the handle in place`() {
+        joystick.autoRecenter = false
+        joystick.actuate(1f, 0f)
+
+        joystick.release()
+
+        assertThat(joystick.normalizedX).isWithin(TOLERANCE).of(1f)
+    }
+
+    @Test
+    fun `a silent release fires no callbacks`() {
+        joystick.autoRecenter = false
+        var released = false
+        var moved = false
+        joystick.listener = object : JoystickView.JoystickListener {
+            override fun onReleased() {
+                released = true
+            }
+
+            override fun onMoved(x: Int, y: Int) {
+                moved = true
+            }
+        }
+        joystick.actuate(1f, 0f, notifyListener = false)
+
+        joystick.release(notifyListener = false)
+
+        assertThat(released).isFalse()
+        assertThat(moved).isFalse()
+    }
+
+    @Test
+    fun `release is ignored while a real touch is in progress`() {
+        touchAt(center + maxOffset, center)
+        var released = false
+        joystick.listener = object : JoystickView.JoystickListener {
+            override fun onReleased() {
+                released = true
+            }
+        }
+
+        joystick.release()
+
+        assertThat(released).isFalse()
+    }
+
     @Test
     fun `a disabled joystick ignores touches`() {
         joystick.isEnabled = false

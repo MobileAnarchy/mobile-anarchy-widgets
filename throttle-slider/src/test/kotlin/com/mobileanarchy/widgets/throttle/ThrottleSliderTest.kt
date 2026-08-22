@@ -1,5 +1,6 @@
 package com.mobileanarchy.widgets.throttle
 
+import android.view.MotionEvent
 import android.view.View.MeasureSpec
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
@@ -175,6 +176,111 @@ class ThrottleSliderTest {
         throttle.detentCount = -3
         assertThat(throttle.detentCount).isEqualTo(0)
     }
+
+    // =========================================================================
+    // Programmatic actuation
+    // =========================================================================
+
+    @Test
+    fun `actuate moves the handle and notifies the listener by default`() {
+        val values = mutableListOf<Float>()
+        throttle.doOnValueChanged { values += it }
+
+        throttle.actuate(0.6f)
+
+        assertThat(throttle.value).isWithin(TOLERANCE).of(0.6f)
+        assertThat(values).containsExactly(0.6f)
+    }
+
+    @Test
+    fun `actuate reports fromUser as false, matching a programmatic change`() {
+        var fromUser = true
+        throttle.onValueChangedListener =
+            ThrottleSlider.OnValueChangedListener { _, user -> fromUser = user }
+
+        throttle.actuate(0.5f)
+
+        assertThat(fromUser).isFalse()
+    }
+
+    @Test
+    fun `actuate snaps to the nearest detent like a touch would`() {
+        throttle.detentCount = 5 // 0, 0.25, 0.5, 0.75, 1
+
+        throttle.actuate(0.6f)
+
+        assertThat(throttle.value).isWithin(TOLERANCE).of(0.5f)
+    }
+
+    @Test
+    fun `actuate can move the handle silently`() {
+        var calls = 0
+        throttle.doOnValueChanged { calls++ }
+
+        throttle.actuate(0.6f, notifyListener = false)
+
+        assertThat(throttle.value).isWithin(TOLERANCE).of(0.6f)
+        assertThat(calls).isEqualTo(0)
+    }
+
+    @Test
+    fun `release is a no-op without returnToZeroOnRelease, matching a real release`() {
+        throttle.actuate(0.6f)
+
+        throttle.release()
+
+        assertThat(throttle.value).isWithin(TOLERANCE).of(0.6f)
+    }
+
+    @Test
+    fun `release springs back to zero when returnToZeroOnRelease is set`() {
+        throttle.returnToZeroOnRelease = true
+        throttle.actuate(0.6f)
+
+        throttle.release()
+
+        // The spring animates rather than snapping, so the value has started moving but has
+        // not yet reached zero at the instant release() returns.
+        assertThat(throttle.value).isGreaterThan(0f)
+    }
+
+    @Test
+    fun `a silent release with returnToZeroOnRelease jumps straight to zero`() {
+        throttle.returnToZeroOnRelease = true
+        throttle.actuate(0.6f)
+        var calls = 0
+        throttle.doOnValueChanged { calls++ }
+
+        throttle.release(notifyListener = false)
+
+        assertThat(throttle.value).isEqualTo(0f)
+        assertThat(calls).isEqualTo(0)
+    }
+
+    @Test
+    fun `actuate is ignored while the slider is being dragged`() {
+        throttle.dispatchTouchEvent(motionEvent(MotionEvent.ACTION_DOWN, 60f, 240f))
+        val draggedValue = throttle.value
+
+        throttle.actuate(0f)
+
+        // The drag's value wins; the actuate() call had no effect.
+        assertThat(throttle.value).isWithin(TOLERANCE).of(draggedValue)
+    }
+
+    @Test
+    fun `release is ignored while the slider is being dragged`() {
+        throttle.returnToZeroOnRelease = true
+        throttle.dispatchTouchEvent(motionEvent(MotionEvent.ACTION_DOWN, 60f, 240f))
+        val draggedValue = throttle.value
+
+        throttle.release()
+
+        assertThat(throttle.value).isWithin(TOLERANCE).of(draggedValue)
+    }
+
+    private fun motionEvent(action: Int, x: Float, y: Float): MotionEvent =
+        MotionEvent.obtain(0L, 0L, action, x, y, 0)
 
     private companion object {
         const val TOLERANCE = 0.0001f

@@ -35,6 +35,9 @@ import kotlin.math.roundToInt
  * ```
  *
  * Pairs with `JoystickView` for the classic one-stick-one-throttle layout.
+ *
+ * The slider can also be driven from code with [actuate] and [release] — useful for demos,
+ * tutorials, replaying a recorded input, or testing — without needing a real touch.
  */
 public class ThrottleSlider @JvmOverloads constructor(
     context: Context,
@@ -134,14 +137,24 @@ public class ThrottleSlider @JvmOverloads constructor(
      * Current position: `0f`..`1f`, or `-1f`..`1f` when [bipolar]. Setting this
      * programmatically notifies the listener with `fromUser = false`.
      */
-    public var value: Float = 0f
-        set(newValue) {
-            val clamped = newValue.coerceIn(minimumValue, 1f)
-            if (field == clamped) return
-            field = clamped
-            invalidate()
-            onValueChangedListener?.onValueChanged(clamped, isDragging)
-        }
+    public var value: Float
+        get() = backingValue
+        set(newValue) = setValue(newValue, notifyListener = true)
+
+    /** Backs [value]; kept private so [setValue] can update it without re-entering the setter. */
+    private var backingValue: Float = 0f
+
+    /**
+     * Shared by the [value] setter and [actuate] so both clamp, dedupe and invalidate the
+     * same way; only whether the listener is told differs.
+     */
+    private fun setValue(newValue: Float, notifyListener: Boolean) {
+        val clamped = newValue.coerceIn(minimumValue, 1f)
+        if (backingValue == clamped) return
+        backingValue = clamped
+        invalidate()
+        if (notifyListener) onValueChangedListener?.onValueChanged(clamped, isDragging)
+    }
 
     /** Lowest value this slider can take: -1 when [bipolar], 0 otherwise. */
     private val minimumValue: Float get() = if (bipolar) -1f else 0f
@@ -214,6 +227,63 @@ public class ThrottleSlider @JvmOverloads constructor(
     /** Convenience for the common case of only caring about the value. */
     public fun doOnValueChanged(action: (Float) -> Unit) {
         onValueChangedListener = OnValueChangedListener { value, _ -> action(value) }
+    }
+
+    // =========================================================================
+    // Programmatic actuation
+    // =========================================================================
+
+    /**
+     * Moves the handle to [value] as though a finger had dragged it there — the
+     * programmatic counterpart to touch input, for demos, tutorials, replaying a recorded
+     * input, or driving a control loop from a test without a real finger on the glass.
+     *
+     * [value] uses the same range as the [value] property: `0f`..`1f`, or `-1f`..`1f` when
+     * [bipolar]. It is clamped, then snapped to the nearest detent exactly as a touch would
+     * be — this is what distinguishes `actuate()` from assigning [value] directly, which
+     * does not snap.
+     *
+     * When [notifyListener] is true (the default), [OnValueChangedListener.onValueChanged]
+     * fires with `fromUser = false`, same as assigning [value] directly. Pass false to move
+     * the handle silently — for example when restoring a previous position rather than
+     * reacting to it.
+     *
+     * **Interaction with real touch, by design:** this call is ignored while the slider is
+     * being dragged, so it can never fight the user for the handle. Conversely, if the user
+     * touches the slider while it is sitting in a programmatically set position, the touch
+     * takes over immediately and drives the handle as normal — a real finger always wins.
+     */
+    @JvmOverloads
+    public fun actuate(value: Float, notifyListener: Boolean = true): Unit {
+        if (isDragging) return
+        returnSpring.cancel()
+        setValue(snapToDetent(value.coerceIn(minimumValue, 1f)), notifyListener)
+    }
+
+    /**
+     * Releases a programmatic hold, exactly as though a finger had lifted off the handle:
+     * if [returnToZeroOnRelease] is set the handle springs back to zero, matching a real
+     * release; otherwise it is a no-op, because that is what a real release does too — a
+     * slider without [returnToZeroOnRelease] simply holds wherever it was left.
+     *
+     * When [notifyListener] is true (the default) and [returnToZeroOnRelease] is set, the
+     * spring-back animation runs and reports every intermediate value exactly like a real
+     * release. When false, the handle jumps straight to zero with no animation and no
+     * listener call — useful for resetting to a neutral state without that being mistaken
+     * for user input.
+     *
+     * Ignored while the slider is being dragged: see [actuate] for why real touch always
+     * wins.
+     */
+    @JvmOverloads
+    public fun release(notifyListener: Boolean = true): Unit {
+        if (isDragging || !returnToZeroOnRelease) return
+        returnSpring.cancel()
+        if (notifyListener) {
+            returnSpring.setStartValue(value).animateToFinalPosition(0f)
+        } else {
+            setValue(0f, notifyListener = false)
+        }
     }
 
     // =========================================================================

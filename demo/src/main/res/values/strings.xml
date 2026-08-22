@@ -19,6 +19,21 @@
     <string name="demo_throttle_summary">Bipolar axis with detents and spring return</string>
     <string name="demo_cockpit">Rover Cockpit</string>
     <string name="demo_cockpit_summary">Every control widget working together</string>
+    <string name="demo_actuate">Programmatic Actuation</string>
+    <string name="demo_actuate_summary">Drive a widget from code instead of a touch</string>
+
+    <!-- Actuation demo -->
+    <string name="actuate_idle">x 0   y 0</string>
+    <string name="actuate_x_label">X: actuate(x, y) horizontal</string>
+    <string name="actuate_y_label">Y: actuate(x, y) vertical</string>
+    <string name="actuate_silent_off">notifyListener: true</string>
+    <string name="actuate_silent_on">notifyListener: false (silent)</string>
+    <string name="actuate_release">release()</string>
+    <string name="actuate_event_moved">onMoved(%1$d, %2$d)</string>
+    <string name="actuate_event_silent">moved silently — no callback fired</string>
+    <string name="actuate_event_released">onReleased()</string>
+    <string name="actuate_event_returned">onReturnedToCenter()</string>
+    <string name="actuate_hint">Try dragging the stick with a finger while the sliders hold a position — the touch takes over immediately. Real input always wins over actuate().</string>
 
     <!-- D-pad demo -->
     
