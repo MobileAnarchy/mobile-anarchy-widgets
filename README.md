@@ -38,7 +38,7 @@ aligned, then depend only on the widgets you want:
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
+    implementation(platform("com.mobileanarchy.widgets:bom:2.2.0"))
 
     implementation("com.mobileanarchy.widgets:joystick")
     implementation("com.mobileanarchy.widgets:tiles-layout")
@@ -52,7 +52,7 @@ dependencies {
 Or pin a single widget directly, without the BOM:
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:joystick:2.1.1")
+implementation("com.mobileanarchy.widgets:joystick:2.2.0")
 ```
 
 **Requirements:** minSdk 21, compileSdk 36, Java 17. AndroidX only.

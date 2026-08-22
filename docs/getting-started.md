@@ -20,7 +20,7 @@ Use the BOM so every widget stays on the same version:
 
 ```kotlin
 dependencies {
-    implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
+    implementation(platform("com.mobileanarchy.widgets:bom:2.2.0"))
 
     implementation("com.mobileanarchy.widgets:joystick")
     implementation("com.mobileanarchy.widgets:tiles-layout")
@@ -39,7 +39,7 @@ Take only what you need — the artifacts are independent. Each pulls in
 Without the BOM, version each artifact yourself:
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:joystick:2.1.1")
+implementation("com.mobileanarchy.widgets:joystick:2.2.0")
 ```
 
 ### Before the artifacts are published

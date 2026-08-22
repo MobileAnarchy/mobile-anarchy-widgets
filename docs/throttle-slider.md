@@ -3,7 +3,7 @@
 A throttle axis: a chunky slider built for a thumb rather than a mouse pointer.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:throttle-slider:2.1.1")
+implementation("com.mobileanarchy.widgets:throttle-slider:2.2.0")
 ```
 
 <p align="center">
