@@ -5,7 +5,7 @@ plugins {
 
 // A BOM lets consumers align every widget artifact on one version:
 //
-//   implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
+//   implementation(platform("com.mobileanarchy.widgets:bom:2.2.0"))
 //   implementation("com.mobileanarchy.widgets:joystick")
 //   implementation("com.mobileanarchy.widgets:tiles-layout")
 dependencies {

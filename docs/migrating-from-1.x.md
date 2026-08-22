@@ -19,7 +19,7 @@ com.MobileAnarchy.Android.Widgets.*
 **After** — one artifact per widget:
 
 ```kotlin
-implementation(platform("com.mobileanarchy.widgets:bom:2.1.1"))
+implementation(platform("com.mobileanarchy.widgets:bom:2.2.0"))
 implementation("com.mobileanarchy.widgets:joystick")
 implementation("com.mobileanarchy.widgets:tiles-layout")
 implementation("com.mobileanarchy.widgets:dpad")

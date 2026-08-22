@@ -4,7 +4,7 @@ A non-modal panel that docks to any one of the four screen edges and retracts be
 handle.
 
 ```kotlin
-implementation("com.mobileanarchy.widgets:dockpanel:2.1.1")
+implementation("com.mobileanarchy.widgets:dockpanel:2.2.0")
 ```
 
 <p align="center">
