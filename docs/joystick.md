@@ -123,6 +123,32 @@ joystick.doOnMoved { left, right ->
 
 Push forward and both tracks run forward; push sideways and they counter-rotate.
 
+## Driving it from code
+
+`actuate()` moves the handle the same way a touch would, and `release()` ends the "press" —
+useful for demos, tutorials, replaying a recorded input, or exercising a control loop from a
+test, all without a real finger on the glass:
+
+```kotlin
+joystick.actuate(1f, 0f)   // full right, same convention as normalizedX/normalizedY
+joystick.release()         // as if the finger lifted — springs back if autoRecenter is set
+```
+
+`actuate(x, y, notifyListener = true)` takes the same normalized values you would read back
+from `normalizedX` / `normalizedY` (including the `invertYAxis` sign convention), clamps
+them, and applies `movementConstraint` exactly as a touch position would. `notifyListener`
+defaults to `true`, firing `onMoved` with the new position; pass `false` to move the handle
+without notifying anyone, e.g. to seed a starting position.
+
+`release(notifyListener = true)` mirrors what happens when a finger lifts: it fires
+`onReleased`, then springs back to centre if `autoRecenter` is set, calling
+`onReturnedToCenter` once it settles. Pass `false` to do the same recentring silently.
+
+**Real touch always wins.** Both calls are ignored while a real finger is on the stick
+(`isEngaged`), so code can never fight the user for it. The reverse also holds: touching the
+stick while it sits in a programmatically set position takes over immediately, exactly as if
+the touch had started from there.
+
 ## Custom artwork
 
 Colours cover most cases, but you can supply drawables instead:

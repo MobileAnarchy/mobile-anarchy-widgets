@@ -3,6 +3,28 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **Programmatic actuation for `JoystickView`, `DpadView` and `ThrottleSlider`.** Each
+  widget gains an `actuate(...)` and `release(notifyListener: Boolean = true)` pair that
+  positions the control exactly as a touch would — using each widget's existing coordinate
+  convention (the joystick's normalized `-1f..1f` with its documented Y sign, a
+  `DpadView.Direction`, or the slider's `0f..1f` / `-1f..1f` value) — for demos, tutorials,
+  replaying a recorded input, or driving a control loop from a test without a real finger on
+  the glass.
+  - `notifyListener` (default `true`) controls whether the usual listener callbacks fire, so
+    a silent call can seed or restore a position without it being mistaken for user input.
+  - `release()` honours each widget's existing release behaviour: the joystick springs back
+    to centre if `autoRecenter` is set, the slider springs to zero if `returnToZeroOnRelease`
+    is set, and the d-pad returns to `Direction.NONE`.
+  - **Real touch always wins.** `actuate()` and `release()` are ignored while the widget is
+    genuinely being touched, and touching a widget that is sitting in a programmatically set
+    position takes over immediately — a deliberate rule so code can never fight the user for
+    a control they are actually holding.
+  - Fully additive; no existing API changed shape.
+
 ## [2.1.1] — 2026-08-05
 
 ### Changed

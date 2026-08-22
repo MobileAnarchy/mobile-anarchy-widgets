@@ -32,6 +32,9 @@ import kotlin.math.roundToInt
  *     player.move(direction)   // Direction.NONE when released
  * }
  * ```
+ *
+ * The pad can also be driven from code with [actuate] and [release] — useful for demos,
+ * tutorials, replaying a recorded input, or testing — without needing a real touch.
  */
 public class DpadView @JvmOverloads constructor(
     context: Context,
@@ -193,6 +196,43 @@ public class DpadView @JvmOverloads constructor(
     }
 
     // =========================================================================
+    // Programmatic actuation
+    // =========================================================================
+
+    /**
+     * Presses [direction] as though a finger had landed on that arm. This is the
+     * programmatic counterpart to touch input: driving a demo, replaying a recorded input,
+     * or exercising a control loop from a test all need to press the pad without a real
+     * finger on the glass.
+     *
+     * When [notifyListener] is true (the default), this behaves exactly like a real press:
+     * [onDirectionChangedListener] fires, a haptic tick plays (if [hapticFeedbackOnPress] is
+     * set), and auto-repeat starts (if [repeatIntervalMs] is set). Pass false to change the
+     * pressed direction silently — for example when restoring a previous state rather than
+     * reacting to it; no listener call, haptic or repeat follows.
+     *
+     * **Interaction with real touch, by design:** this call is ignored while a real finger
+     * is on the pad, so it can never fight the user for it. Conversely, if the user touches
+     * the pad while it is sitting in a programmatically pressed direction, the touch takes
+     * over immediately and drives the pad as normal — a real finger always wins.
+     */
+    @JvmOverloads
+    public fun actuate(direction: Direction, notifyListener: Boolean = true): Unit {
+        if (activePointerId != INVALID_POINTER_ID) return
+        updateDirection(direction, notifyListener)
+    }
+
+    /**
+     * Releases a programmatic press, exactly as though a finger had lifted off the pad.
+     * Equivalent to `actuate(Direction.NONE, notifyListener)`.
+     *
+     * Ignored while a real touch is in progress: see [actuate] for why real touch always
+     * wins.
+     */
+    @JvmOverloads
+    public fun release(notifyListener: Boolean = true): Unit = actuate(Direction.NONE, notifyListener)
+
+    // =========================================================================
     // Measurement
     // =========================================================================
 
@@ -315,7 +355,7 @@ public class DpadView @JvmOverloads constructor(
 
             MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 if (event.getPointerId(event.actionIndex) != activePointerId) return false
-                release()
+                releaseTouch()
                 // Lifting off an arm is a completed press, so route it through
                 // performClick() for accessibility services.
                 performClick()
@@ -323,7 +363,7 @@ public class DpadView @JvmOverloads constructor(
             }
 
             MotionEvent.ACTION_CANCEL -> {
-                release()
+                releaseTouch()
                 return true
             }
         }
@@ -336,7 +376,8 @@ public class DpadView @JvmOverloads constructor(
      */
     override fun performClick(): Boolean = super.performClick()
 
-    private fun release() {
+    /** Ends a real touch. Named apart from the public [release] to avoid a JVM signature clash. */
+    private fun releaseTouch() {
         activePointerId = INVALID_POINTER_ID
         parent?.requestDisallowInterceptTouchEvent(false)
         updateDirection(Direction.NONE)
@@ -380,12 +421,13 @@ public class DpadView @JvmOverloads constructor(
         }
     }
 
-    private fun updateDirection(next: Direction) {
+    private fun updateDirection(next: Direction, notifyListener: Boolean = true) {
         if (next == direction) return
         direction = next
         invalidate()
 
         removeCallbacks(repeatRunnable)
+        if (!notifyListener) return
         onDirectionChangedListener?.onDirectionChanged(next)
 
         if (next == Direction.NONE) return

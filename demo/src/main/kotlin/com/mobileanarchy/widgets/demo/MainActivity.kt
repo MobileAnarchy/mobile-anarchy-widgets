@@ -63,6 +63,12 @@ class MainActivity : AppCompatActivity() {
             ThrottleDemoActivity::class.java,
         ),
         Demo(
+            R.string.demo_actuate,
+            R.string.demo_actuate_summary,
+            R.drawable.ic_actuate,
+            ActuationDemoActivity::class.java,
+        ),
+        Demo(
             R.string.demo_dock_panel,
             R.string.demo_dock_panel_summary,
             R.drawable.ic_dock,

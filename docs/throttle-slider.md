@@ -79,6 +79,33 @@ joystick's recentring. Pair it with `bipolar` for a dead-man's-switch style cont
 `throttle_orientation` is `vertical` (default) or `horizontal`. Vertical runs bottom to top,
 so a higher value is higher on screen.
 
+## Driving it from code
+
+`actuate()` moves the handle the same way a touch would, and `release()` lets go — useful
+for demos, tutorials, replaying a recorded input, or exercising a control loop from a test,
+all without a real finger on the glass:
+
+```kotlin
+throttle.actuate(0.6f)   // moves the handle and snaps to a detent, like a touch would
+throttle.release()       // as if the finger lifted — springs to zero if returnToZero is set
+```
+
+`actuate(value, notifyListener = true)` is what tells it apart from assigning `value`
+directly: it snaps to the nearest detent exactly as a touch would, where a plain assignment
+does not. `notifyListener` defaults to `true`, reporting the change with `fromUser = false` —
+the same as assigning `value`. Pass `false` to move the handle without notifying anyone.
+
+`release(notifyListener = true)` mirrors what happens when a finger lifts: if
+`returnToZeroOnRelease` is set, the handle springs to zero, reporting every intermediate
+value; otherwise it is a no-op, because that is what a real release does too when
+`returnToZero` is off. Pass `false` to jump straight to zero with no animation and no
+listener call.
+
+**Real touch always wins.** Both calls are ignored while the slider is being dragged, so
+code can never fight the user for the handle. The reverse also holds: touching the slider
+while it sits in a programmatically set position takes over immediately, exactly as any
+other touch would.
+
 ## API
 
 | Member | Description |
